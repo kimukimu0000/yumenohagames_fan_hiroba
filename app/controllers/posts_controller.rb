@@ -26,8 +26,10 @@ end
   end
 
   def show
-    @post = Post.find(params[:id])
-  end
+  @post = Post.find(params[:id])
+  @comment = @post.comments.build
+  @comments = @post.comments.includes(:user).order(created_at: :asc)
+end
 
   def edit
   end

@@ -1,0 +1,79 @@
+require "test_helper"
+
+class CommentAccessTest < ActionDispatch::IntegrationTest
+  setup do
+    @user = users(:one)
+    @post = posts(:one)
+
+    post session_path, params: {
+      email_address: @user.email_address,
+      password: "password"
+    }
+  end
+
+  test "投稿者の指定を書き換えてもログイン中のユーザーで保存される" do
+    assert_difference "Comment.count", 1 do
+      post post_comments_path(@post), params: {
+        comment: {
+          body: "テストからのコメントです",
+          user_id: users(:two).id
+        }
+      }
+    end
+
+    comment = Comment.find_by!(body: "テストからのコメントです")
+
+    assert_equal @user.id, comment.user_id
+    assert_equal @post.id, comment.post_id
+    assert_redirected_to post_path(@post)
+  end
+
+  test "空白だけのコメントは保存できない" do
+    assert_no_difference "Comment.count" do
+      post post_comments_path(@post), params: {
+        comment: { body: "   " }
+      }
+    end
+
+    assert_response :unprocessable_entity
+    assert_select '[role="alert"]'
+  end
+
+  test "自分のコメントを削除できる" do
+    comment = Comment.create!(
+      user: @user, post: @post, body: "自分のコメント"
+    )
+
+    assert_difference "Comment.count", -1 do
+      delete post_comment_path(@post, comment)
+    end
+
+    assert_not Comment.exists?(comment.id)
+    assert_redirected_to post_path(@post)
+  end
+
+  test "他のユーザーのコメントは削除できない" do
+    comment = Comment.create!(
+      user: users(:two), post: @post, body: "他の人のコメント"
+    )
+
+    assert_no_difference "Comment.count" do
+      delete post_comment_path(@post, comment)
+    end
+
+    assert_response :not_found
+    assert Comment.exists?(comment.id)
+  end
+
+  test "未ログインではコメントを投稿できない" do
+    delete session_path
+
+    assert_no_difference "Comment.count" do
+      post post_comments_path(@post), params: {
+        comment: { body: "未ログインからのコメント" }
+      }
+    end
+
+    assert_redirected_to new_session_path
+  end
+end

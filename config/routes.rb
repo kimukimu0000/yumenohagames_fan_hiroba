@@ -18,7 +18,11 @@ Rails.application.routes.draw do
   # root "posts#index"
   get "signup", to: "users#new", as: :signup
 resources :users, only: [ :create ]
-resources :posts
+
+resources :posts do
+  resources :comments, only: %i[create destroy]
+end
+
 get "mypage", to: "users#show", as: :mypage
 
 get "mypage/edit", to: "users#edit", as: :edit_mypage

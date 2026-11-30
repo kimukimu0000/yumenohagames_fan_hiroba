@@ -25,8 +25,13 @@ test:
 # is mounted as a persistent Docker volume in config/deploy.yml.
 production:
   primary:
-    <<: *default
-    database: storage/production.sqlite3
+    adapter: mysql2
+    encoding: utf8mb4
+    pool: <%= ENV.fetch("RAILS_MAX_THREADS", 5) %>
+    database: <%= ENV["DB_DATABASE"].to_json %>
+    host: <%= ENV["DB_HOST"].to_json %>
+    username: <%= ENV["DB_USERNAME"].to_json %>
+    password: <%= ENV["DB_PASSWORD"].to_json %>
   cache:
     <<: *default
     database: storage/production_cache.sqlite3

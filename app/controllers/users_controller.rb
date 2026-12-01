@@ -18,10 +18,15 @@ class UsersController < ApplicationController
     end
   end
 
-def show
+def mypage
   @user = Current.user
   @posts = @user.posts.order(created_at: :desc)
 end
+
+  def show
+    @user = User.find(params[:id])
+    @posts = @user.posts.order(created_at: :desc)
+  end
 
 def edit
   @user = Current.user

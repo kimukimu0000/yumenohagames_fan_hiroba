@@ -17,13 +17,13 @@ Rails.application.routes.draw do
   # Defines the root path route ("/")
   # root "posts#index"
   get "signup", to: "users#new", as: :signup
-resources :users, only: [ :create ]
+resources :users, only: [ :create, :show ]
 
 resources :posts do
   resources :comments, only: %i[create destroy]
 end
 
-get "mypage", to: "users#show", as: :mypage
+get "mypage", to: "users#mypage", as: :mypage
 
 get "mypage/edit", to: "users#edit", as: :edit_mypage
 

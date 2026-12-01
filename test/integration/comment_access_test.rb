@@ -28,6 +28,21 @@ class CommentAccessTest < ActionDispatch::IntegrationTest
     assert_redirected_to post_path(@post)
   end
 
+    test "投稿詳細にコメントの本文と投稿者名が表示される" do
+    author = users(:two)
+    body = "投稿詳細に表示する確認用コメントです"
+    Comment.create!(user: author, post: @post, body: body)
+
+    get post_path(@post)
+
+    assert_response :success
+    assert_select "article", text: /#{Regexp.escape(body)}/, count: 1 do
+      assert_select "p", text: "投稿者：#{author.name}"
+      assert_select "p", text: body
+    end
+  end
+
+
   test "空白だけのコメントは保存できない" do
     assert_no_difference "Comment.count" do
       post post_comments_path(@post), params: {
@@ -63,6 +78,24 @@ class CommentAccessTest < ActionDispatch::IntegrationTest
 
     assert_response :not_found
     assert Comment.exists?(comment.id)
+  end
+
+    test "ゲストログイン後にコメントを投稿できる" do
+    delete session_path
+    post guest_session_path
+
+    body = "ゲストの投稿確認用コメントです"
+
+    assert_difference -> { @post.comments.count }, 1 do
+      post post_comments_path(@post), params: {
+        comment: { body: body }
+      }
+    end
+
+    assert_redirected_to post_path(@post)
+
+    comment = @post.comments.find_by!(body: body)
+    assert_not_equal @user.id, comment.user_id
   end
 
   test "未ログインではコメントを投稿できない" do

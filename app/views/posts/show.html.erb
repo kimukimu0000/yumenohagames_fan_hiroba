@@ -4,7 +4,7 @@
 
 <h1><%= @post.title %></h1>
 
-<p>投稿者：<%= @post.user.name %></p>
+<p>投稿者：<%= link_to @post.user.name, user_path(@post.user) %></p>
 
 <div>
   <%= simple_format(@post.body) %>

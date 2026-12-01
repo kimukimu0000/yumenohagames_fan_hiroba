@@ -33,7 +33,7 @@
         <%= link_to post.title, post_path(post) %>
       </h2>
 
-      <p>投稿者：<%= post.user.name %></p>
+      <p>投稿者：<%= link_to post.user.name, user_path(post.user) %></p>
     </article>
   <% end %>
 <% else %>

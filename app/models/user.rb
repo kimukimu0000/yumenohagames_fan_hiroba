@@ -31,6 +31,13 @@ class User < ApplicationRecord
             presence: true,
             on: :create
 
+  def self.search_by_name(keyword)
+    return all if keyword.blank?
+
+    pattern = "%#{sanitize_sql_like(keyword, "!")}%"
+    where("name LIKE :pattern ESCAPE '!'", pattern: pattern)
+  end
+
   def self.guest_account
     find_or_create_by!(email_address: GUEST_EMAIL, guest: true) do |user|
       user.name = "ゲストユーザー"

@@ -1,0 +1,29 @@
+<h1>ユーザー検索</h1>
+
+<%= form_with url: users_path, method: :get do |form| %>
+  <div>
+    <%= form.label :keyword, "ユーザー名" %>
+    <%= form.text_field :keyword, value: @keyword, placeholder: "名前の一部から検索" %>
+  </div>
+
+  <div>
+    <%= form.submit "検索する" %>
+    <%= link_to "検索を解除", users_path %>
+  </div>
+<% end %>
+
+<% if @keyword.present? %>
+  <p>「<%= @keyword %>」の検索結果</p>
+<% end %>
+
+<% if @users.any? %>
+  <% @users.each do |user| %>
+    <article>
+      <h2><%= link_to user.name, user_path(user) %></h2>
+    </article>
+  <% end %>
+<% elsif @keyword.present? %>
+  <p>条件に一致するユーザーがいません。</p>
+<% else %>
+  <p>まだ登録ユーザーがいません。</p>
+<% end %>

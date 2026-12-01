@@ -2,6 +2,11 @@ class UsersController < ApplicationController
   allow_unauthenticated_access only: %i[new create]
   before_action :restrict_guest_account, only: %i[edit update destroy]
 
+  def index
+    @keyword = params[:keyword].to_s.strip
+    @users = User.search_by_name(@keyword).where(guest: false).order(:name, :id)
+  end
+
   def new
     @user = User.new
   end

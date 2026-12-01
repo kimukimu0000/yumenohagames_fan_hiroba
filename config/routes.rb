@@ -17,7 +17,7 @@ Rails.application.routes.draw do
   # Defines the root path route ("/")
   # root "posts#index"
   get "signup", to: "users#new", as: :signup
-resources :users, only: [ :create, :show ]
+resources :users, only: [ :index, :create, :show ]
 
 resources :posts do
   resources :comments, only: %i[create destroy]

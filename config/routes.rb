@@ -12,7 +12,9 @@ Rails.application.routes.draw do
         resources :users, only: :index
           resources :users, only: %i[index show update]
                resources :comments, only: %i[index destroy]
-  end
+   end
+
+       resources :groups, only: %i[index create show]
 
   # Define your application routes per the DSL in https://guides.rubyonrails.org/routing.html
 

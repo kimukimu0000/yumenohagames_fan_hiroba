@@ -1,0 +1,48 @@
+<h1>グループ一覧</h1>
+<%= form_with url: groups_path, method: :get do |form| %>
+  <%= form.label :q, "グループ名で検索" %>
+  <%= form.search_field :q, value: @keyword %>
+  <%= form.submit "検索" %>
+<% end %>
+
+<% if @keyword.present? %>
+  <p><%= link_to "検索を解除", groups_path %></p>
+<% end %>
+
+<% unless Current.user.guest? %>
+  <h2>グループを作成する</h2>
+
+  <% if @group.errors.any? %>
+    <ul>
+      <% @group.errors.full_messages.each do |message| %>
+        <li><%= message %></li>
+      <% end %>
+    </ul>
+  <% end %>
+
+  <%= form_with model: @group, url: groups_path do |form| %>
+    <div>
+      <%= form.label :name, "グループ名" %>
+      <%= form.text_field :name, required: true %>
+    </div>
+
+    <div>
+      <%= form.label :description, "説明" %>
+      <%= form.text_area :description, required: true %>
+    </div>
+
+    <%= form.submit "グループを作成する" %>
+  <% end %>
+<% end %>
+
+<% if @groups.empty? %>
+  <p><%= @keyword.present? ? "条件に一致するグループがありません。" : "まだグループがありません。" %></p>
+<% else %>
+  <% @groups.each do |group| %>
+    <article>
+      <h2><%= link_to group.name, group_path(group) %></h2>
+      <p>作成者：<%= group.creator&.name || "退会済み" %></p>
+      <p><%= group.description %></p>
+    </article>
+  <% end %>
+<% end %>

@@ -1,0 +1,43 @@
+class GroupsController < ApplicationController
+  before_action :require_member, only: :create
+
+  def index
+    @group = Group.new
+    load_groups
+  end
+
+  def create
+    @group = Group.new(group_params)
+    @group.creator = Current.user
+
+    if @group.save
+      redirect_to groups_path, notice: "グループを作成しました。", status: :see_other
+    else
+      load_groups
+      render :index, status: 422
+    end
+  end
+
+  def show
+    @group = Group.find(params[:id])
+  end
+
+  private
+
+   def load_groups
+    @keyword = params[:q].to_s.strip
+    @groups = Group.search_by_name(@keyword)
+                   .includes(:creator)
+                   .order(created_at: :desc, id: :desc)
+  end
+
+  def group_params
+    params.require(:group).permit(:name, :description)
+  end
+
+  def require_member
+    if Current.user.guest?
+      redirect_to groups_path, alert: "グループの作成には会員登録が必要です。", status: :see_other
+    end
+  end
+end

@@ -1,0 +1,33 @@
+<h1>コメント管理</h1>
+
+<% if @comments.empty? %>
+  <p>コメントはありません。</p>
+<% else %>
+  <table>
+    <thead>
+      <tr>
+        <th scope="col">コメント投稿者</th>
+        <th scope="col">投稿タイトル</th>
+        <th scope="col">コメント本文</th>
+        <th scope="col">操作</th>
+      </tr>
+    </thead>
+    <tbody>
+      <% @comments.each do |comment| %>
+        <tr>
+          <td><%= comment.user.name %></td>
+          <td><%= comment.post.title %></td>
+          <td><%= simple_format(comment.body) %></td>
+          <td>
+            <%= button_to "削除",
+                          admin_comment_path(comment),
+                          method: :delete,
+                          form: { data: { turbo_confirm: "このコメントを削除しますか？" } } %>
+          </td>
+        </tr>
+      <% end %>
+    </tbody>
+  </table>
+<% end %>
+
+<p><%= link_to "管理者画面に戻る", admin_login_path %></p>

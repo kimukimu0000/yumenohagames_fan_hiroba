@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.1].define(version: 2026_12_01_232624) do
+ActiveRecord::Schema[8.1].define(version: 2026_12_02_132327) do
   create_table "admins", force: :cascade do |t|
     t.string "email", null: false
     t.string "password_digest", null: false
@@ -54,6 +54,7 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_01_232624) do
     t.datetime "updated_at", null: false
     t.string "name", default: "", null: false
     t.boolean "guest", default: false, null: false
+    t.boolean "is_active", default: true, null: false
     t.index ["email_address"], name: "index_users_on_email_address", unique: true
   end
 

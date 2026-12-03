@@ -2,6 +2,7 @@
 
 <% if @admin %>
   <p><%= @admin.email %> でログイン中です。</p>
+    <p><%= link_to "会員一覧", admin_users_path %></p>
   <%= button_to "ログアウト", admin_logout_path, method: :delete %>
 <% else %>
   <% if @login_error %>

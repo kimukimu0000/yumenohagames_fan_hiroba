@@ -1,0 +1,18 @@
+<h1>会員一覧</h1>
+
+<table>
+  <thead>
+    <tr>
+      <th scope="col">会員名</th>
+      <th scope="col">利用状態</th>
+    </tr>
+  </thead>
+  <tbody>
+    <% @users.each do |user| %>
+      <tr>
+      <td><%= link_to user.name, admin_user_path(user) %></td>
+        <td><%= user.is_active? ? "利用中" : "利用停止" %></td>
+      </tr>
+    <% end %>
+  </tbody>
+</table>

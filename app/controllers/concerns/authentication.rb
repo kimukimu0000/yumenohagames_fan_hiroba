@@ -22,7 +22,8 @@ module Authentication
     end
 
     def resume_session
-      Current.session ||= find_session_by_cookie
+      saved_session = Current.session || find_session_by_cookie
+      Current.session = saved_session&.user&.is_active? ? saved_session : nil
     end
 
     def find_session_by_cookie

@@ -1,0 +1,21 @@
+<h1>会員詳細</h1>
+
+<dl>
+  <dt>会員名</dt>
+  <dd><%= @user.name %></dd>
+
+  <dt>メールアドレス</dt>
+  <dd><%= @user.email_address %></dd>
+
+  <dt>利用状態</dt>
+  <dd><%= @user.is_active? ? "利用中" : "利用停止" %></dd>
+</dl>
+
+<% if @user.is_active? %>
+  <%= button_to "利用停止にする",
+                admin_user_path(@user),
+                method: :patch,
+                form: { data: { turbo_confirm: "この会員を利用停止にしますか？" } } %>
+<% end %>
+
+<p><%= link_to "会員一覧に戻る", admin_users_path %></p>

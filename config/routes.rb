@@ -7,8 +7,10 @@ Rails.application.routes.draw do
 
    namespace :admin do
     get "login", to: "sessions#new", as: :login
-    post "login", to: "sessions#create"
-    delete "logout", to: "sessions#destroy", as: :logout
+     post "login", to: "sessions#create"
+      delete "logout", to: "sessions#destroy", as: :logout
+        resources :users, only: :index
+          resources :users, only: %i[index show update]
   end
 
   # Define your application routes per the DSL in https://guides.rubyonrails.org/routing.html

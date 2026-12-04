@@ -11,7 +11,8 @@ Rails.application.routes.draw do
       delete "logout", to: "sessions#destroy", as: :logout
         resources :users, only: :index
           resources :users, only: %i[index show update]
-               resources :comments, only: %i[index destroy]
+            resources :comments, only: %i[index destroy]
+                  resources :groups, only: %i[index destroy]
    end
 
       resources :groups, only: %i[index create show] do

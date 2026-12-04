@@ -18,8 +18,13 @@ class GroupsController < ApplicationController
     end
   end
 
-  def show
+     def show
     @group = Group.find(params[:id])
+    @membership = @group.group_members.find_by(user: Current.user)
+
+    if @group.creator_id == Current.user.id
+      @pending_memberships = @group.group_members.pending.includes(:user).order(:created_at, :id)
+    end
   end
 
   private

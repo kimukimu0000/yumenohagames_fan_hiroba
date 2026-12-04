@@ -3,4 +3,37 @@
 <p>作成者：<%= @group.creator&.name || "退会済み" %></p>
 <p><%= @group.description %></p>
 
+<% unless Current.user.guest? %>
+  <% case @membership&.status %>
+  <% when "pending" %>
+    <p>承認待ち</p>
+  <% when "approved" %>
+    <p>参加中</p>
+  <% when "rejected" %>
+    <p>参加申請は拒否されました。</p>
+  <% else %>
+    <%= button_to "参加申請", group_group_members_path(@group), method: :post %>
+  <% end %>
+<% end %>
+
+<% if @pending_memberships %>
+  <h2>参加申請一覧</h2>
+
+  <% if @pending_memberships.empty? %>
+    <p>承認待ちの申請はありません。</p>
+  <% else %>
+    <ul>
+      <% @pending_memberships.each do |membership| %>
+        <li>
+          <%= membership.user.name %>
+          <%= button_to "承認", group_group_member_path(@group, membership),
+                        method: :patch, params: { status: "approved" } %>
+          <%= button_to "拒否", group_group_member_path(@group, membership),
+                        method: :patch, params: { status: "rejected" } %>
+        </li>
+      <% end %>
+    </ul>
+  <% end %>
+<% end %>
+
 <p><%= link_to "グループ一覧に戻る", groups_path %></p>

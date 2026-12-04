@@ -1,0 +1,33 @@
+<h1>グループ管理</h1>
+
+<% if @groups.empty? %>
+  <p>グループはまだありません。</p>
+<% else %>
+  <table>
+    <thead>
+      <tr>
+        <th scope="col">グループ名</th>
+        <th scope="col">説明</th>
+        <th scope="col">作成者</th>
+        <th scope="col">操作</th>
+      </tr>
+    </thead>
+    <tbody>
+      <% @groups.each do |group| %>
+        <tr>
+          <td><%= group.name %></td>
+          <td><%= group.description %></td>
+          <td><%= group.creator&.name || "退会済み" %></td>
+
+        <td>
+            <%= button_to "削除", admin_group_path(group),
+           method: :delete,
+          form: { data: { turbo_confirm: "「#{group.name}」を削除しますか？" } } %>
+        </td>
+        </tr>
+      <% end %>
+    </tbody>
+  </table>
+<% end %>
+
+<p><%= link_to "管理者画面に戻る", admin_login_path %></p>

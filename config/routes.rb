@@ -14,7 +14,9 @@ Rails.application.routes.draw do
                resources :comments, only: %i[index destroy]
    end
 
-       resources :groups, only: %i[index create show]
+      resources :groups, only: %i[index create show] do
+    resources :group_members, only: %i[create update]
+  end
 
   # Define your application routes per the DSL in https://guides.rubyonrails.org/routing.html
 

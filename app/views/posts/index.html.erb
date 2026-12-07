@@ -1,20 +1,18 @@
+<%= render "shared/bootstrap_stylesheet" %>
+
 <h1>投稿一覧</h1>
 
 <%= render "shared/notice", notice: notice %>
 
-<%= form_with url: posts_path, method: :get do |form| %>
-  <div>
-    <%= form.label :keyword, "キーワード検索" %>
-    <%= form.text_field :keyword,
-                        value: @keyword,
-                        placeholder: "タイトル・本文から検索" %>
-  </div>
-
-  <div>
-    <%= form.submit "検索する" %>
-    <%= link_to "検索を解除", posts_path %>
-  </div>
-<% end %>
+<%= render "shared/search_form",
+           path: posts_path,
+           field: :keyword,
+           keyword: @keyword,
+           label: "キーワード検索",
+           placeholder: "タイトル・本文から検索",
+           submit_label: "検索する",
+           label_class: "form-label",
+           show_reset: true %>
 
 <% if @keyword.present? %>
   <p>「<%= @keyword %>」の検索結果</p>

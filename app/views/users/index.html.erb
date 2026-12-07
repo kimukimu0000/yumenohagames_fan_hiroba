@@ -1,16 +1,18 @@
+<% content_for :page_stylesheets do %>
+  <%= stylesheet_link_tag "bootstrap.min", "data-turbo-track": "dynamic" %>
+<% end %>
+
 <h1>ユーザー検索</h1>
 
-<%= form_with url: users_path, method: :get do |form| %>
-  <div>
-    <%= form.label :keyword, "ユーザー名" %>
-    <%= form.text_field :keyword, value: @keyword, placeholder: "名前の一部から検索" %>
-  </div>
-
-  <div>
-    <%= form.submit "検索する" %>
-    <%= link_to "検索を解除", users_path %>
-  </div>
-<% end %>
+<%= render "shared/search_form",
+           path: users_path,
+           field: :keyword,
+           keyword: @keyword,
+           label: "ユーザー名",
+           placeholder: "名前の一部から検索",
+           submit_label: "検索する",
+           label_class: "form-label",
+           show_reset: true %>
 
 <% if @keyword.present? %>
   <p>「<%= @keyword %>」の検索結果</p>

@@ -1,0 +1,12 @@
+<%= render "shared/form_errors", record: comment %>
+
+<%= form_with model: [post, comment] do |form| %>
+  <div>
+    <%= form.label :body, "コメント本文" %>
+    <%= form.text_area :body, rows: 4 %>
+  </div>
+
+  <div>
+    <%= form.submit "コメントする" %>
+  </div>
+<% end %>

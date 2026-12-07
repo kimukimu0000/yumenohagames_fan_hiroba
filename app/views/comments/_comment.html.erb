@@ -1,0 +1,15 @@
+<article>
+  <p>投稿者：<%= comment.user.name %></p>
+  <%= simple_format(comment.body) %>
+
+  <% if comment.user_id == Current.user.id %>
+    <%= button_to "コメントを削除する",
+                  post_comment_path(post, comment),
+                  method: :delete,
+                  form: {
+                    data: {
+                      turbo_confirm: "このコメントを削除しますか？"
+                    }
+                  } %>
+  <% end %>
+</article>

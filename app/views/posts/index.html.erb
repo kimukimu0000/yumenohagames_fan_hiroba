@@ -1,8 +1,6 @@
 <h1>投稿一覧</h1>
 
-<% if notice.present? %>
-  <p role="status"><%= notice %></p>
-<% end %>
+<%= render "shared/notice", notice: notice %>
 
 <%= form_with url: posts_path, method: :get do |form| %>
   <div>
@@ -27,15 +25,7 @@
 </p>
 
 <% if @posts.any? %>
-  <% @posts.each do |post| %>
-    <article>
-      <h2>
-        <%= link_to post.title, post_path(post) %>
-      </h2>
-
-      <p>投稿者：<%= link_to post.user.name, user_path(post.user) %></p>
-    </article>
-  <% end %>
+  <%= render partial: "posts/post", collection: @posts %>
 <% else %>
   <% if @keyword.present? %>
     <p>条件に一致する投稿がありません。</p>

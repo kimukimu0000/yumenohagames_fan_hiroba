@@ -29,11 +29,15 @@ class GroupsController < ApplicationController
 
   private
 
-   def load_groups
+  def load_groups
     @keyword = params[:q].to_s.strip
     @groups = Group.search_by_name(@keyword)
                    .includes(:creator)
                    .order(created_at: :desc, id: :desc)
+
+    @memberships_by_group_id = GroupMember
+      .where(user: Current.user, group_id: @groups.reorder(nil).select(:id))
+      .index_by(&:group_id)
   end
 
   def group_params

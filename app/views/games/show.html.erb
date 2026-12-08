@@ -1,0 +1,30 @@
+<%= render "shared/bootstrap_stylesheet" %>
+<% content_for :title, "#{@game.title} | ユメノハゲームズファン広場" %>
+
+<%= link_to "ゲーム一覧に戻る", games_path, class: "d-inline-block mb-3" %>
+
+<article class="row g-4">
+  <div class="col-12 col-md-7">
+    <%= image_tag @game.cover_image, alt: "#{@game.title}のカバー画像", class: "img-fluid rounded border" %>
+  </div>
+  <div class="col-12 col-md-5">
+    <h1 class="mb-3"><%= @game.title %></h1>
+    <dl>
+      <% if @game.genre.present? %>
+        <dt>ジャンル</dt>
+        <dd><%= @game.genre %></dd>
+      <% end %>
+      <% if @game.released_on %>
+        <dt>発売年</dt>
+        <dd><%= @game.released_on.year %>年</dd>
+        <dt>発売日</dt>
+        <dd>
+          <%= tag.time @game.released_on.strftime("%Y年%-m月%-d日"),
+                       datetime: @game.released_on.iso8601 %>
+        </dd>
+      <% end %>
+    </dl>
+    <h2 class="h5">あらすじ</h2>
+    <p><%= @game.synopsis %></p>
+  </div>
+</article>

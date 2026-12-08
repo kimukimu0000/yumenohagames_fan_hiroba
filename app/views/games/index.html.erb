@@ -1,0 +1,12 @@
+<%= render "shared/bootstrap_stylesheet" %>
+<% content_for :title, "ゲーム一覧 | ユメノハゲームズファン広場" %>
+
+<h1 class="mb-4">ゲーム一覧</h1>
+
+<% if @games.any? %>
+  <ul class="row row-cols-1 row-cols-sm-2 row-cols-lg-3 g-4 list-unstyled">
+    <%= render partial: "games/game", collection: @games %>
+  </ul>
+<% else %>
+  <p>登録されている作品はまだありません。</p>
+<% end %>

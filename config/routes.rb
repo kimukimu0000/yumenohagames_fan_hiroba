@@ -1,4 +1,6 @@
 Rails.application.routes.draw do
+  resources :games, only: %i[index show], param: :slug
+
   resource :session
   resource :guest_session, only: :create
   resources :passwords, param: :token

@@ -1,5 +1,7 @@
 # 開発用の確認データです。既存の会員・投稿・コメントは削除しません。
 # 架空ゲームのデータは、グループ機能を実装した後に追加します。
+load Rails.root.join("db/seeds/games.rb")
+
 if Rails.env.development? || Rails.env.test?
   ApplicationRecord.transaction(requires_new: true) do
     users = [

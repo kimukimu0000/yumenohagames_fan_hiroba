@@ -1,0 +1,12 @@
+<li class="col">
+  <div class="ratio ratio-16x9 overflow-hidden rounded border mb-2">
+    <%= image_tag game.cover_image, alt: "", class: "object-fit-cover", loading: "lazy" %>
+  </div>
+  <h2 class="h5 mb-1"><%= link_to game.title, game_path(game.slug) %></h2>
+  <% if game.genre.present? %>
+    <span class="badge text-bg-light border mb-1"><%= game.genre %></span>
+  <% end %>
+  <% if game.released_on %>
+    <p class="text-body-secondary mb-0"><%= game.released_on.year %>年発売</p>
+  <% end %>
+</li>

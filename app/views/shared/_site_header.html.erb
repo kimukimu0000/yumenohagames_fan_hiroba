@@ -1,11 +1,13 @@
   <header class="site-header">
-    <%= link_to "ユメノハゲームズファン広場",
-                root_path,
-                class: "site-title" %>
+    <%= link_to root_path, class: "site-title site-brand" do %>
+      <%= image_tag "games/site-leaf.jpg", alt: "", class: "site-brand-logo", width: 32, height: 32 %>
+      <span>ユメノハゲームズファン広場</span>
+    <% end %>
 
 <nav class="site-nav">
   <%= link_to "トップ", root_path %>
   <%= link_to "このサイトについて", about_path %>
+  <%= link_to "ゲーム一覧", games_path %>
 
   <% if authenticated? %>
      <%= link_to "マイページ", mypage_path %>

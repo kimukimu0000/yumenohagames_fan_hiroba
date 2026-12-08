@@ -37,8 +37,11 @@ Rails.application.routes.draw do
   get "signup", to: "users#new", as: :signup
 resources :users, only: [ :index, :create, :show ]
 
+get "saved-posts", to: "posts#saved", as: :saved_posts
+
 resources :posts do
   get :image, on: :member
+  resource :bookmark, only: %i[create destroy]
   resources :comments, only: %i[create destroy]
 end
 

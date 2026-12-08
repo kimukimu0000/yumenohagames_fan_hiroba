@@ -11,6 +11,13 @@
     <%= f.text_area :body, rows: 8 %>
   </div>
 
+  <div>
+    <%= f.label :tag_list, "タグ（任意）" %>
+    <%= f.text_field :tag_list, placeholder: "感想、攻略、ゲーム",
+                     aria: { describedby: "post-tag-help" } %>
+    <p id="post-tag-help">複数のタグは読点（、）かカンマで区切ってください。</p>
+  </div>
+
   <div data-controller="post-image-picker" data-post-image-picker-limit-value="<%= Post::IMAGE_MAX_COUNT %>">
     <%= f.label :images, "画像（任意）" %>
     <%= f.file_field :images, multiple: true, include_hidden: false,

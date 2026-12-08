@@ -15,16 +15,22 @@
            placeholder: "タイトル・本文から検索",
            submit_label: "検索する",
            label_class: "form-label",
+           hidden_fields: @tag.present? ? { tag: @tag } : {},
            show_reset: true %>
+
+<% if @tag.present? %>
+  <p>タグ「<%= @tag %>」の投稿</p>
+<% end %>
 
 <% if @keyword.present? %>
   <p>「<%= @keyword %>」の検索結果</p>
 <% end %>
 
 <% if @posts.any? %>
-  <%= render partial: "posts/post", collection: @posts %>
+  <%= render partial: "posts/post", collection: @posts,
+             locals: { bookmark_context: { return_to: "posts", keyword: @keyword.presence, tag: @tag.presence } } %>
 <% else %>
-  <% if @keyword.present? %>
+  <% if @keyword.present? || @tag.present? %>
     <p>条件に一致する投稿がありません。</p>
   <% else %>
     <p>まだ投稿がありません。</p>

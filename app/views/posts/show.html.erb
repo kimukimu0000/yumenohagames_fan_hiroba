@@ -21,6 +21,9 @@
     </div>
   <% end %>
 
+  <%= render "posts/tags", tags: @post.tags %>
+  <%= render "posts/bookmark", post: @post, count: @bookmark_count, saved: @bookmarked, context: {} %>
+
   <% if @post.user_id == Current.user.id %>
     <div class="d-flex flex-wrap align-items-center justify-content-end gap-3 border-top mt-3 pt-3">
       <%= link_to "編集する", edit_post_path(@post) %>

@@ -6,4 +6,8 @@
   </h2>
 
   <p><%= truncate(post.body.to_s.squish, length: 120, omission: "…") %></p>
+
+  <%= render "posts/tags", tags: post.tags %>
+  <%= render "posts/bookmark", post: post, count: @bookmark_counts.fetch(post.id, 0),
+             saved: @bookmarked_post_ids.include?(post.id), context: bookmark_context %>
 </article>

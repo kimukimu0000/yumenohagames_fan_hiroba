@@ -1,0 +1,10 @@
+<div class="d-flex flex-wrap align-items-center gap-2 mt-2">
+  <% unless Current.user.guest? %>
+    <%= button_to saved ? "保存を解除" : "保存する",
+                  post_bookmark_path(post, context),
+                  method: saved ? :delete : :post,
+                  class: "btn btn-sm btn-outline-primary",
+                  aria: { label: "#{post.title}を#{saved ? "保存解除する" : "保存する"}" } %>
+  <% end %>
+  <span class="small text-body-secondary">保存数 <%= count %></span>
+</div>

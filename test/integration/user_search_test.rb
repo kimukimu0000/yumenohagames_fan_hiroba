@@ -41,6 +41,7 @@ class UserSearchTest < ActionDispatch::IntegrationTest
     get user_path(@author)
     assert_response :success
     assert_select "h2", @author.name
+    assert_select "main a[href=?]", users_path, text: "ユーザー一覧に戻る"
     assert_select "article a[href=?]", post_path(posts(:two))
   end
 

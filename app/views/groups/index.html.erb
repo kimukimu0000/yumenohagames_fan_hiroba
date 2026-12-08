@@ -1,5 +1,12 @@
 <%= render "shared/bootstrap_stylesheet" %>
-<h1>グループ一覧</h1>
+
+<div class="d-flex flex-wrap align-items-start justify-content-between gap-2 mb-3">
+  <h1 class="mb-0">グループ一覧</h1>
+  <% unless Current.user.guest? %>
+    <%= render "groups/creation_form", group: @group %>
+  <% end %>
+</div>
+
 <%= render "shared/search_form",
            path: groups_path,
            field: :q,
@@ -10,16 +17,10 @@
            label_class: "visually-hidden",
            show_reset: @keyword.present? %>
 
-<% unless Current.user.guest? %>
-  <%= render "groups/creation_form", group: @group %>
-<% end %>
-
 <% if @groups.empty? %>
   <p class="mt-4"><%= @keyword.present? ? "条件に一致するグループがありません。" : "まだグループがありません。" %></p>
 <% else %>
-  <ul class="list-group list-group-flush mt-4">
-    <%= render partial: "groups/group",
-               collection: @groups,
-               locals: { memberships_by_group_id: @memberships_by_group_id } %>
-  </ul>
+  <%= render partial: "groups/group",
+             collection: @groups,
+             locals: { memberships_by_group_id: @memberships_by_group_id } %>
 <% end %>

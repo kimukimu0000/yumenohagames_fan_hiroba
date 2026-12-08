@@ -1,8 +1,9 @@
-<li class="list-group-item px-0 py-3">
+<article class="card">
   <% membership = memberships_by_group_id[group.id] %>
-  <div class="d-flex flex-wrap align-items-center gap-2 mb-1">
+  <p class="small text-body-secondary mb-2">作成者：<%= group.creator&.name || "退会済み" %></p>
+  <div class="d-flex flex-wrap align-items-center gap-2 mb-2">
     <h2 class="h5 mb-0">
-      <%= link_to group.name, group_path(group), class: "link-primary" %>
+      <%= link_to group.name, group_path(group) %>
     </h2>
 
     <% if membership&.approved? %>
@@ -11,6 +12,5 @@
       <span class="badge rounded-pill text-bg-warning">承認待ち</span>
     <% end %>
   </div>
-  <p class="small text-body-secondary mb-1">作成者：<%= group.creator&.name || "退会済み" %></p>
   <p class="mb-0"><%= group.description %></p>
-</li>
+</article>

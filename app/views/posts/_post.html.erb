@@ -1,7 +1,9 @@
-<article>
-  <h2>
+<article class="card">
+  <p class="small text-body-secondary mb-2">投稿者：<%= link_to post.user.name, user_path(post.user) %></p>
+
+  <h2 class="h5 mb-2">
     <%= link_to post.title, post_path(post) %>
   </h2>
 
-  <p>投稿者：<%= link_to post.user.name, user_path(post.user) %></p>
+  <p><%= truncate(post.body.to_s.squish, length: 120, omission: "…") %></p>
 </article>

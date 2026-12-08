@@ -1,28 +1,35 @@
-  <header class="site-header">
-    <%= link_to root_path, class: "site-title site-brand" do %>
-      <%= image_tag "games/site-leaf.jpg", alt: "", class: "site-brand-logo", width: 32, height: 32 %>
-      <span>ユメノハゲームズファン広場</span>
-    <% end %>
-
-<nav class="site-nav">
-  <%= link_to "トップ", root_path %>
-  <%= link_to "このサイトについて", about_path %>
-  <%= link_to "ゲーム一覧", games_path %>
-
-  <% if authenticated? %>
-     <%= link_to "マイページ", mypage_path %>
-     <%= link_to "ユーザー検索", users_path %>
-     <%= link_to "グループ", groups_path %>
-     <%= link_to "新規投稿", new_post_path %>
-     <%= link_to "投稿一覧", posts_path %>
-     <%= link_to "保存した投稿", saved_posts_path unless Current.user.guest? %>
-    <span>ログイン中</span>
-
-    <%= button_to "ログアウト", session_path, method: :delete %>
-  <% else %>
-
-    <%= link_to "新規登録", signup_path %>
-    <%= link_to "ログイン", new_session_path %>
+<header class="site-header"
+        data-controller="site-navigation"
+        data-action="keydown.esc->site-navigation#dismiss turbo:before-cache@document->site-navigation#collapse">
+  <%= link_to root_path, class: "site-title site-brand" do %>
+    <%= image_tag "games/site-leaf.jpg", alt: "", class: "site-brand-logo", width: 32, height: 32 %>
+    <span>ユメノハゲームズファン広場</span>
   <% end %>
-</nav>
-  </header>
+
+  <button type="button"
+          class="site-nav-toggle"
+          aria-expanded="false"
+          aria-controls="site-navigation"
+          data-site-navigation-target="toggle"
+          data-action="site-navigation#toggleMenu">メニュー</button>
+  <nav id="site-navigation" class="site-nav" aria-label="サイトメニュー">
+    <%= link_to "トップ", root_path %>
+    <%= link_to "このサイトについて", about_path %>
+    <%= link_to "ゲーム一覧", games_path %>
+
+    <% if authenticated? %>
+      <%= link_to "マイページ", mypage_path %>
+      <%= link_to "ユーザー検索", users_path %>
+      <%= link_to "グループ", groups_path %>
+      <%= link_to "新規投稿", new_post_path %>
+      <%= link_to "投稿一覧", posts_path %>
+      <%= link_to "保存した投稿", saved_posts_path unless Current.user.guest? %>
+      <span>ログイン中</span>
+
+      <%= button_to "ログアウト", session_path, method: :delete %>
+    <% else %>
+      <%= link_to "新規登録", signup_path %>
+      <%= link_to "ログイン", new_session_path %>
+    <% end %>
+  </nav>
+</header>

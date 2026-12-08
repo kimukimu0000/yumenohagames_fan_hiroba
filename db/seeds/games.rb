@@ -38,7 +38,7 @@ games = [
     released_on: Date.iso8601("2025-11-14"),
     cover_image: "games/em-eirthmoon.jpg",
     synopsis: "月面都市が地球に宣戦布告し、両者を結ぶ定期航路が途絶える。連絡船の航法士となったあなたは、地球からの避難要請と、月から届いた停戦を求める通信を受け取る。戦争が始まった理由を探りながら、両側の市民が生き延びられる道を選ぶSFアドベンチャー。"
-  },
+  }
 ]
 
 Game.transaction do

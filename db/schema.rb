@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.1].define(version: 2026_12_03_200024) do
+ActiveRecord::Schema[8.1].define(version: 2026_12_08_023104) do
   create_table "admins", force: :cascade do |t|
     t.string "email", null: false
     t.string "password_digest", null: false
@@ -27,6 +27,18 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_03_200024) do
     t.datetime "updated_at", null: false
     t.index ["post_id"], name: "index_comments_on_post_id"
     t.index ["user_id"], name: "index_comments_on_user_id"
+  end
+
+  create_table "games", force: :cascade do |t|
+    t.string "title", null: false
+    t.string "slug", null: false
+    t.string "cover_image", null: false
+    t.string "genre"
+    t.text "synopsis"
+    t.date "released_on"
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["slug"], name: "index_games_on_slug", unique: true
   end
 
   create_table "group_members", force: :cascade do |t|

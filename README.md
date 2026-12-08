@@ -132,3 +132,14 @@ RAILS_ENV=development bin/rails db:seed
 著作権を考慮し、架空の会社・ゲーム・データを扱います。
 
 今後、実在する画像や素材を利用する場合は、利用条件を確認し、必要な許諾を得たうえで使用します。
+
+## 画像素材
+
+画像素材：StockSnap.io（CC0）
+
+- みどりのフェアウェイのカバー: [StockSnap.io](https://stocksnap.io/photo/golf-course-SUTWB4GGSR)
+- 坂道喫茶 ひとやすみのカバー: [StockSnap.io](https://stocksnap.io/photo/coffee-hot-5JVPSVP7EI)
+- 潮風市計画のカバー: [StockSnap.io](https://stocksnap.io/photo/coastal-landscape-XPLCVDH0Q8)
+- 波間の開拓記のカバー: [StockSnap.io](https://stocksnap.io/photo/landscape-beach-FZQ7AJBZPE)
+- EM -EirthMoon-のカバー: [StockSnap.io](https://stocksnap.io/photo/moon-craters-OHYSVCPGJK)
+- 仮ロゴ: [StockSnap.io](https://stocksnap.io/photo/leaf-old-JM0WITD1U9)

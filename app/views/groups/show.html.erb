@@ -1,39 +1,55 @@
-<h1><%= @group.name %></h1>
-
-<p>作成者：<%= @group.creator&.name || "退会済み" %></p>
-<p><%= @group.description %></p>
-
-<% unless Current.user.guest? %>
-  <% case @membership&.status %>
-  <% when "pending" %>
-    <p>承認待ち</p>
-  <% when "approved" %>
-    <p>参加中</p>
-  <% when "rejected" %>
-    <p>参加申請は拒否されました。</p>
-  <% else %>
-    <%= button_to "参加申請", group_group_members_path(@group), method: :post %>
-  <% end %>
+<%= render "shared/bootstrap_stylesheet" %>
+<%= render "shared/notice", notice: notice %>
+<% if alert.present? %>
+  <p role="alert"><%= alert %></p>
 <% end %>
+
+<%= link_to "グループ一覧に戻る", groups_path, class: "d-inline-block mb-3" %>
+
+<article class="card mb-4">
+  <h1 class="h2 mb-3"><%= @group.name %></h1>
+  <p class="small text-body-secondary mb-2">作成者：<%= @group.creator&.name || "退会済み" %></p>
+  <p><%= @group.description %></p>
+
+  <% unless Current.user.guest? %>
+    <div class="d-flex flex-wrap align-items-center gap-2 border-top mt-3 pt-3">
+      <p class="fw-semibold">参加状況</p>
+      <% case @membership&.status %>
+      <% when "pending" %>
+        <p class="badge rounded-pill text-bg-warning">承認待ち</p>
+      <% when "approved" %>
+        <p class="badge rounded-pill text-bg-success">参加中</p>
+      <% when "rejected" %>
+        <p class="text-danger">参加申請は拒否されました。</p>
+      <% else %>
+        <p class="badge rounded-pill text-bg-secondary">未参加</p>
+        <%= button_to "参加申請", group_group_members_path(@group), method: :post,
+                      class: "btn btn-primary", form_class: "button_to ms-sm-auto" %>
+      <% end %>
+    </div>
+  <% end %>
+</article>
 
 <% if @pending_memberships %>
-  <h2>参加申請一覧</h2>
+  <section aria-labelledby="pending-memberships-heading" class="border rounded p-3 p-md-4">
+    <h2 id="pending-memberships-heading" class="h4 mb-3">参加申請一覧</h2>
 
-  <% if @pending_memberships.empty? %>
-    <p>承認待ちの申請はありません。</p>
-  <% else %>
-    <ul>
-      <% @pending_memberships.each do |membership| %>
-        <li>
-          <%= membership.user.name %>
-          <%= button_to "承認", group_group_member_path(@group, membership),
-                        method: :patch, params: { status: "approved" } %>
-          <%= button_to "拒否", group_group_member_path(@group, membership),
-                        method: :patch, params: { status: "rejected" } %>
-        </li>
-      <% end %>
-    </ul>
-  <% end %>
+    <% if @pending_memberships.empty? %>
+      <p class="text-body-secondary mb-0">承認待ちの申請はありません。</p>
+    <% else %>
+      <ul class="list-group list-group-flush">
+        <% @pending_memberships.each do |membership| %>
+          <li class="list-group-item d-flex flex-wrap align-items-center justify-content-between gap-2 px-0">
+            <span><%= membership.user.name %></span>
+            <div class="d-flex gap-2">
+              <%= button_to "承認", group_group_member_path(@group, membership), method: :patch,
+                            params: { status: "approved" }, class: "btn btn-sm btn-primary" %>
+              <%= button_to "拒否", group_group_member_path(@group, membership), method: :patch,
+                            params: { status: "rejected" }, class: "btn btn-sm btn-outline-danger" %>
+            </div>
+          </li>
+        <% end %>
+      </ul>
+    <% end %>
+  </section>
 <% end %>
-
-<p><%= link_to "グループ一覧に戻る", groups_path %></p>

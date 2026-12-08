@@ -31,7 +31,10 @@ class GroupsTest < ActionDispatch::IntegrationTest
 
     get groups_path, params: { q: "攻略" }
     assert_response :success
-    assert_select "a[href='#{group_path(group)}']", text: group.name
+    assert_select "article.card", count: 1 do
+      assert_select "a[href='#{group_path(group)}']", text: group.name
+      assert_select "span", text: "参加中"
+    end
     assert_select "a[href='#{group_path(other_group)}']", count: 0
 
     get group_path(group)

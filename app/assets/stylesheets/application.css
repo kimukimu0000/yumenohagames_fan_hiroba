@@ -43,6 +43,10 @@ body {
   text-decoration: none;
 }
 
+.site-nav-toggle {
+  display: none;
+}
+
 .site-nav {
   display: flex;
   flex-wrap: wrap;
@@ -68,7 +72,8 @@ body {
   margin: 0;
 }
 
-.site-nav button {
+.site-nav button,
+.site-nav-toggle {
   padding: 8px 16px;
   color: #254e70;
   font: inherit;
@@ -78,7 +83,8 @@ body {
   cursor: pointer;
 }
 
-.site-nav button:hover {
+.site-nav button:hover,
+.site-nav-toggle:hover {
   background-color: #e5eef5;
 }
 
@@ -93,15 +99,50 @@ body {
   flex-basis: 100%;
 }
 
-@media (max-width: 640px) {
+@media (max-width: 767px) {
   .site-header {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 12px 8px;
     padding: 16px;
   }
 
-  .site-nav {
-    gap: 10px 16px;
+  .site-header .site-brand {
+    font-size: 1rem;
+    overflow-wrap: anywhere;
+    text-wrap: balance;
   }
 
+  .site-header--collapsible .site-nav-toggle {
+    display: block;
+  }
+
+  .site-nav-toggle {
+    min-height: 44px;
+    padding-inline: 8px;
+  }
+
+  .site-header--collapsible .site-nav-toggle[aria-expanded="false"] + .site-nav {
+    display: none;
+  }
+
+  .site-nav {
+    display: grid;
+    grid-column: 1 / -1;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 4px 12px;
+  }
+
+  .site-nav a {
+    display: flex;
+    align-items: center;
+    min-height: 44px;
+    padding: 6px 8px;
+    overflow-wrap: anywhere;
+  }
+}
+
+@media (max-width: 640px) {
   .site-main {
     padding: 24px 16px 48px;
   }
@@ -187,4 +228,17 @@ body {
 .site-main article a {
   color: #254e70;
   text-underline-offset: 4px;
+}
+
+.post-tags li {
+  min-width: 0;
+  max-width: 100%;
+}
+
+.post-tags .badge {
+  max-width: 100%;
+  white-space: normal;
+  overflow-wrap: anywhere;
+  text-align: start;
+  line-height: 1.4;
 }

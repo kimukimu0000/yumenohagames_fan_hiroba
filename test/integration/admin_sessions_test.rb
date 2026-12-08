@@ -9,6 +9,23 @@ class AdminSessionsTest < ActionDispatch::IntegrationTest
     )
   end
 
+  test "管理者入口からログイン画面または管理メニューを開ける" do
+    get "/admin"
+    assert_response :found
+    assert_redirected_to admin_login_path
+    follow_redirect!
+    assert_select "form[action=?]", admin_login_path, count: 1
+
+    post admin_login_path, params: { email: @admin.email, password: @password }
+
+    get "/admin"
+    assert_response :found
+    assert_redirected_to admin_login_path
+    follow_redirect!
+    assert_select "a[href=?]", admin_users_path, text: "会員一覧"
+    assert_select "form[action=?]", admin_login_path, count: 0
+  end
+
   test "管理者はログインしてログアウトできる" do
     post admin_login_path, params: {
       email: @admin.email,

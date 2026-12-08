@@ -1,15 +1,13 @@
-<article>
-  <p>投稿者：<%= comment.user.name %></p>
-  <%= simple_format(comment.body) %>
+<article class="card">
+  <p class="small text-body-secondary mb-2">投稿者：<%= comment.user.name %></p>
+  <%= simple_format(comment.body, class: "mb-2") %>
 
   <% if comment.user_id == Current.user.id %>
     <%= button_to "コメントを削除する",
                   post_comment_path(post, comment),
                   method: :delete,
-                  form: {
-                    data: {
-                      turbo_confirm: "このコメントを削除しますか？"
-                    }
-                  } %>
+                  class: "btn btn-sm btn-outline-danger",
+                  form_class: "button_to align-self-end mt-2",
+                  form: { data: { turbo_confirm: "このコメントを削除しますか？" } } %>
   <% end %>
 </article>

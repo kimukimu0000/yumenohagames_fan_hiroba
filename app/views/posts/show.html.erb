@@ -11,6 +11,16 @@
     <%= simple_format(@post.body, class: "mb-2") %>
   </div>
 
+  <% attachments = @post.images_attachments.order(:id).to_a %>
+  <% if attachments.any? %>
+    <div class="post-images">
+      <% attachments.each_with_index do |attachment, index| %>
+        <%= image_tag image_post_path(@post, attachment_id: attachment.id),
+                      class: "post-image", alt: "投稿の添付画像 #{index + 1}" %>
+      <% end %>
+    </div>
+  <% end %>
+
   <% if @post.user_id == Current.user.id %>
     <div class="d-flex flex-wrap align-items-center justify-content-end gap-3 border-top mt-3 pt-3">
       <%= link_to "編集する", edit_post_path(@post) %>

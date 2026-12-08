@@ -11,6 +11,40 @@
     <%= f.text_area :body, rows: 8 %>
   </div>
 
+  <div data-controller="post-image-picker" data-post-image-picker-limit-value="<%= Post::IMAGE_MAX_COUNT %>">
+    <%= f.label :images, "画像（任意）" %>
+    <%= f.file_field :images, multiple: true, include_hidden: false,
+                     accept: Post::IMAGE_CONTENT_TYPES.join(","), aria: { describedby: "post-image-help" },
+                     data: { post_image_picker_target: "input", action: "change->post-image-picker#add" } %>
+    <p id="post-image-help">
+      最大<%= Post::IMAGE_MAX_COUNT %>枚、1枚5MBまで。JPEG・PNG・WebPに対応しています。
+      <span data-post-image-picker-target="hint" hidden>選択を繰り返して追加できます。</span>
+    </p>
+    <ul data-post-image-picker-target="list" aria-label="選択中の画像" hidden></ul>
+    <output data-post-image-picker-target="message"></output>
+
+    <% if post.persisted? %>
+      <% attachments = post.images_attachments.order(:id).to_a %>
+      <% if attachments.any? %>
+        <% selected_for_removal = Array(params.dig(:post, :remove_image_ids)) %>
+        <p>削除する画像にチェックを入れて保存してください。</p>
+        <div class="post-images">
+          <% attachments.each_with_index do |attachment, index| %>
+            <% checkbox_id = "post_remove_image_#{attachment.id}" %>
+            <div class="post-image-preview">
+              <%= image_tag image_post_path(post, attachment_id: attachment.id),
+                            class: "post-image", alt: "現在の添付画像 #{index + 1}" %>
+              <%= check_box_tag "post[remove_image_ids][]", attachment.id,
+                                selected_for_removal.include?(attachment.id.to_s), id: checkbox_id,
+                                data: { post_image_picker_target: "savedRemoval", action: "change->post-image-picker#checkLimit" } %>
+              <%= label_tag checkbox_id, "画像#{index + 1}を削除する" %>
+            </div>
+          <% end %>
+        </div>
+      <% end %>
+    <% end %>
+  </div>
+
   <div>
     <%= f.submit submit_label %>
   </div>

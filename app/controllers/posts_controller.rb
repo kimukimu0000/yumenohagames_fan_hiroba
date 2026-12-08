@@ -14,7 +14,8 @@ end
   end
 
   def create
-    @post = Current.user.posts.build(post_params)
+    @post = Current.user.posts.build
+    assign_post_attributes
 
     if @post.save
       redirect_to post_path(@post),
@@ -31,11 +32,28 @@ end
   @comments = @post.comments.includes(:user).order(created_at: :asc)
 end
 
+  def image
+    attachments = Post.find(params[:id]).images_attachments.order(:id)
+    attachment = params[:attachment_id].present? ? attachments.find(params[:attachment_id]) : attachments.first
+    blob = attachment&.blob
+    return head :not_found unless blob
+
+    no_store
+    send_data blob.download, type: blob.content_type, filename: blob.filename.to_s, disposition: "inline"
+  rescue ActiveStorage::FileNotFoundError
+    head :not_found
+  end
+
   def edit
   end
 
   def update
-    if @post.update(post_params)
+    saved = @post.with_lock do
+      assign_post_attributes
+      @post.save
+    end
+
+    if saved
       redirect_to post_path(@post),
                   notice: "投稿を更新しました。",
                   status: :see_other
@@ -58,7 +76,26 @@ end
     @post = Current.user.posts.find(params[:id])
   end
 
-  def post_params
-    params.require(:post).permit(:title, :body)
+  def assign_post_attributes
+    attributes = params.require(:post).permit(:title, :body, images: [], remove_image_ids: [])
+    uploads = Array(attributes.delete(:images)).grep(ActionDispatch::Http::UploadedFile)
+    remove_ids = Array(attributes.delete(:remove_image_ids))
+    @post.assign_attributes(attributes)
+
+    return if uploads.empty? && remove_ids.empty?
+
+    retained_blobs = @post.images_attachments
+      .includes(:blob)
+      .reject { |attachment| remove_ids.include?(attachment.id.to_s) }
+      .map(&:blob)
+    new_images = uploads.map do |upload|
+      {
+        io: upload.tempfile,
+        filename: upload.original_filename,
+        content_type: Marcel::MimeType.for(upload.tempfile),
+        identify: false
+      }
+    end
+    @post.images = retained_blobs + new_images
   end
 end

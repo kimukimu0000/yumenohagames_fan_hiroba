@@ -38,6 +38,7 @@ Rails.application.routes.draw do
 resources :users, only: [ :index, :create, :show ]
 
 resources :posts do
+  get :image, on: :member
   resources :comments, only: %i[create destroy]
 end
 

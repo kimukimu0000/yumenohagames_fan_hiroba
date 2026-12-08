@@ -8,6 +8,7 @@ Rails.application.routes.draw do
  get "about", to: "homes#about"
 
    namespace :admin do
+    root to: redirect("/admin/login", status: 302)
     get "login", to: "sessions#new", as: :login
      post "login", to: "sessions#create"
       delete "logout", to: "sessions#destroy", as: :logout

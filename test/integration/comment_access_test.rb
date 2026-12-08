@@ -40,6 +40,9 @@ class CommentAccessTest < ActionDispatch::IntegrationTest
       assert_select "p", text: "投稿者：#{author.name}"
       assert_select "p", text: body
     end
+    assert_select "section[aria-labelledby='comments-heading'] + section[aria-labelledby='comment-form-heading']" do
+      assert_select "textarea[name='comment[body]'][autofocus]", count: 0
+    end
   end
 
 
@@ -51,7 +54,10 @@ class CommentAccessTest < ActionDispatch::IntegrationTest
     end
 
     assert_response :unprocessable_entity
-    assert_select '[role="alert"]'
+    assert_select "section[aria-labelledby='comment-form-heading']" do
+      assert_select '[role="alert"]'
+      assert_select "textarea[name='comment[body]'][autofocus]"
+    end
   end
 
   test "自分のコメントを削除できる" do

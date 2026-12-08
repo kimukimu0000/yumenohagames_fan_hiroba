@@ -1,42 +1,39 @@
+<%= render "shared/bootstrap_stylesheet" %>
 <%= render "shared/notice", notice: notice %>
 
-<h1><%= @post.title %></h1>
+<%= link_to "投稿一覧へ戻る", posts_path, class: "d-inline-block mb-3" %>
 
-<p>投稿者：<%= link_to @post.user.name, user_path(@post.user) %></p>
+<article class="card mb-4">
+  <p class="small text-body-secondary mb-2">投稿者：<%= link_to @post.user.name, user_path(@post.user) %></p>
+  <h1 class="h2 mb-3"><%= @post.title %></h1>
 
-<div>
-  <%= simple_format(@post.body) %>
-</div>
+  <div>
+    <%= simple_format(@post.body, class: "mb-2") %>
+  </div>
 
-<% if @post.user_id == Current.user.id %>
-  <p>
-    <%= link_to "編集する", edit_post_path(@post) %>
-  </p>
+  <% if @post.user_id == Current.user.id %>
+    <div class="d-flex flex-wrap align-items-center justify-content-end gap-3 border-top mt-3 pt-3">
+      <%= link_to "編集する", edit_post_path(@post) %>
+      <%= button_to "削除する",
+                    post_path(@post),
+                    method: :delete,
+                    class: "btn btn-sm btn-outline-danger",
+                    form: { data: { turbo_confirm: "この投稿を削除しますか？" } } %>
+    </div>
+  <% end %>
+</article>
 
-  <%= button_to "削除する",
-                post_path(@post),
-                method: :delete,
-                form: {
-                  data: {
-                    turbo_confirm: "この投稿を削除しますか？"
-                  }
-                } %>
-<% end %>
+<section aria-labelledby="comments-heading" class="mb-4">
+  <h2 id="comments-heading" class="h4 mb-3">コメント一覧</h2>
 
-<p>
-  <%= link_to "投稿一覧へ戻る", posts_path %>
-</p>
+  <% if @comments.any? %>
+    <%= render partial: "comments/comment", collection: @comments, locals: { post: @post } %>
+  <% else %>
+    <p class="text-body-secondary">まだコメントがありません。</p>
+  <% end %>
+</section>
 
-<hr>
-
-<h2>コメントを投稿する</h2>
-
-<%= render "comments/form", post: @post, comment: @comment %>
-
-<h2>コメント一覧</h2>
-
-<% if @comments.any? %>
-  <%= render partial: "comments/comment", collection: @comments, locals: { post: @post } %>
-<% else %>
-  <p>まだコメントがありません。</p>
-<% end %>
+<section aria-labelledby="comment-form-heading" class="border rounded p-3 p-md-4">
+  <h2 id="comment-form-heading" class="h5 mb-3">コメントを投稿する</h2>
+  <%= render "comments/form", post: @post, comment: @comment %>
+</section>

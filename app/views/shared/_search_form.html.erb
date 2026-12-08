@@ -1,4 +1,7 @@
 <%= form_with url: path, method: :get, role: "search", class: "mb-2" do |form| %>
+  <% local_assigns.fetch(:hidden_fields, {}).each do |name, value| %>
+    <%= form.hidden_field name, value: value %>
+  <% end %>
   <%= form.label field, label, class: label_class %>
   <div class="d-flex gap-2">
     <%= form.search_field field, value: keyword, placeholder: placeholder, class: "form-control" %>

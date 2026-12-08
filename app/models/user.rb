@@ -5,6 +5,8 @@ class User < ApplicationRecord
   has_many :sessions, dependent: :destroy
   has_many :posts, dependent: :destroy
   has_many :comments, dependent: :destroy
+  has_many :bookmarks, dependent: :delete_all
+  has_many :bookmarked_posts, through: :bookmarks, source: :post
 
   normalizes :email_address,
              with: ->(email) { email.strip.downcase }

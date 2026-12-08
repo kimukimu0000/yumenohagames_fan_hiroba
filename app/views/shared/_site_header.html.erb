@@ -15,6 +15,7 @@
      <%= link_to "グループ", groups_path %>
      <%= link_to "新規投稿", new_post_path %>
      <%= link_to "投稿一覧", posts_path %>
+     <%= link_to "保存した投稿", saved_posts_path unless Current.user.guest? %>
     <span>ログイン中</span>
 
     <%= button_to "ログアウト", session_path, method: :delete %>

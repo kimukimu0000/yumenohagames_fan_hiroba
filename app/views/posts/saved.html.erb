@@ -1,0 +1,10 @@
+<%= render "shared/bootstrap_stylesheet" %>
+
+<h1 class="mb-3">保存した投稿</h1>
+<p><%= link_to "投稿一覧へ戻る", posts_path %></p>
+
+<% if @posts.any? %>
+  <%= render partial: "posts/post", collection: @posts, locals: { bookmark_context: { return_to: "saved" } } %>
+<% else %>
+  <p>まだ保存した投稿がありません。</p>
+<% end %>

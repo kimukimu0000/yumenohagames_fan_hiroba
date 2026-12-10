@@ -4,6 +4,7 @@ class Post < ApplicationRecord
   IMAGE_MAX_COUNT = 3
 
   belongs_to :user
+  belongs_to :game, optional: true
   has_many :comments, dependent: :destroy
   has_many :bookmarks, dependent: :delete_all
   has_many :post_taggings, dependent: :delete_all
@@ -12,6 +13,7 @@ class Post < ApplicationRecord
 
   validates :title, presence: true
   validates :body, presence: true
+  validate :selected_game_exists
   validate :image_limits
   validate :tag_lengths, if: :tag_list_changed?
   after_save :update_tags, if: :tag_list_changed?
@@ -42,6 +44,12 @@ class Post < ApplicationRecord
   end
 
   private
+
+  def selected_game_exists
+    if game_id.present? && game.nil?
+      errors.add(:base, "選択したゲームが見つかりません。選び直してください。")
+    end
+  end
 
   def tag_list_changed?
     !@tag_list_input.nil?

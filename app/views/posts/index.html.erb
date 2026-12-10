@@ -1,21 +1,25 @@
 <%= render "shared/bootstrap_stylesheet" %>
 
 <div class="d-flex flex-wrap align-items-center justify-content-between gap-2 mb-3">
-  <h1 class="mb-0">投稿一覧</h1>
-  <%= link_to "新規投稿", new_post_path, class: "btn btn-primary" %>
+  <h1 class="mb-0"><%= @game ? "#{@game.title}の投稿一覧" : "投稿一覧" %></h1>
+  <%= link_to "新規投稿", new_post_path(game: @game&.slug), class: "btn btn-primary" %>
 </div>
+
+<% if @game %>
+  <p><%= link_to "ゲーム詳細に戻る", game_path(@game.slug) %></p>
+<% end %>
 
 <%= render "shared/notice", notice: notice %>
 
 <%= render "shared/search_form",
-           path: posts_path,
+           path: posts_path(game: @game&.slug),
            field: :keyword,
            keyword: @keyword,
            label: "キーワード検索",
            placeholder: "タイトル・本文から検索",
            submit_label: "検索する",
            label_class: "form-label",
-           hidden_fields: @tag.present? ? { tag: @tag } : {},
+           hidden_fields: { tag: @tag.presence, game: @game&.slug }.compact,
            show_reset: true %>
 
 <% if @tag.present? %>
@@ -28,10 +32,13 @@
 
 <% if @posts.any? %>
   <%= render partial: "posts/post", collection: @posts,
-             locals: { bookmark_context: { return_to: "posts", keyword: @keyword.presence, tag: @tag.presence } } %>
+             locals: { bookmark_context: { return_to: "posts", keyword: @keyword.presence,
+                                           tag: @tag.presence, game: @game&.slug } } %>
 <% else %>
   <% if @keyword.present? || @tag.present? %>
     <p>条件に一致する投稿がありません。</p>
+  <% elsif @game %>
+    <p>このゲームに関連する投稿はまだありません。</p>
   <% else %>
     <p>まだ投稿がありません。</p>
   <% end %>

@@ -84,6 +84,44 @@ class GroupMembershipsTest < ActionDispatch::IntegrationTest
     assert_redirected_to group_path(@group)
   end
 
+  test "承認済みのメンバーにだけグループのメンバー投稿欄が表示される" do
+    membership = create_pending_membership
+    creator_post = @creator.posts.create!(title: "作成者の攻略", body: "攻略のヒント")
+    applicant_post = @applicant.posts.create!(title: "申請者の攻略", body: "ボスのヒント")
+    outsider = User.create!(
+      name: "別のプレイヤー",
+      email_address: "other-player@example.com",
+      password: "password",
+      password_confirmation: "password"
+    )
+    outsider_post = outsider.posts.create!(title: "グループ外の投稿", body: "別の話題")
+
+    sign_in_as(@applicant)
+    get group_path(@group)
+    assert_select "#member-posts-heading + p", text: "承認済みのメンバーが閲覧できます。"
+    assert_select "section[aria-labelledby=member-posts-heading] article", count: 0
+
+    sign_in_as(@creator)
+    get group_path(@group)
+    assert_select "h3 a[href=?]", post_path(creator_post)
+    assert_select "h3 a[href=?]", post_path(applicant_post), count: 0
+
+    patch group_group_member_path(@group, membership), params: { status: "approved" }
+    sign_in_as(@applicant)
+    get group_path(@group)
+    assert_select "h3 a[href=?]", post_path(creator_post)
+    assert_select "h3 a[href=?]", post_path(applicant_post)
+    assert_select "h3 a[href=?]", post_path(outsider_post), count: 0
+
+    sign_in_as(outsider)
+    get group_path(@group)
+    assert_select "section[aria-labelledby=member-posts-heading] article", count: 0
+
+    @group.group_members.create!(user: outsider, status: :rejected)
+    get group_path(@group)
+    assert_select "section[aria-labelledby=member-posts-heading] article", count: 0
+  end
+
   private
 
   def create_pending_membership

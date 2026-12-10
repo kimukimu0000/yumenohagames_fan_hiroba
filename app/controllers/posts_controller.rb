@@ -1,11 +1,14 @@
 class PostsController < ApplicationController
   before_action :set_owned_post, only: %i[edit update destroy]
+  before_action :set_selected_game, only: %i[index new]
+  before_action :load_game_options, only: %i[new create edit update]
 
   def index
     @keyword = params[:keyword].to_s.strip
     @tag = params[:tag].to_s.squish
 
-    load_post_cards(Post.search(@keyword).tagged_with(@tag).order(created_at: :desc))
+    scope = @game ? @game.posts : Post.all
+    load_post_cards(scope.search(@keyword).tagged_with(@tag).order(created_at: :desc))
   end
 
   def saved
@@ -15,7 +18,7 @@ class PostsController < ApplicationController
   end
 
   def new
-    @post = Current.user.posts.build
+    @post = Current.user.posts.build(game: @game)
   end
 
   def create
@@ -79,6 +82,15 @@ class PostsController < ApplicationController
 
   private
 
+  def set_selected_game
+    slug = params.permit(:game)[:game]
+    @game = Game.find_by!(slug: slug) if slug.present?
+  end
+
+  def load_game_options
+    @games = Game.order(:title)
+  end
+
   def load_post_cards(scope)
     @posts = scope.preload(:user, :tags).to_a
     post_ids = @posts.map(&:id)
@@ -91,7 +103,7 @@ class PostsController < ApplicationController
   end
 
   def assign_post_attributes
-    attributes = params.require(:post).permit(:title, :body, :tag_list, images: [], remove_image_ids: [])
+    attributes = params.require(:post).permit(:title, :body, :game_id, :tag_list, images: [], remove_image_ids: [])
     uploads = Array(attributes.delete(:images)).grep(ActionDispatch::Http::UploadedFile)
     remove_ids = Array(attributes.delete(:remove_image_ids))
     @post.assign_attributes(attributes)

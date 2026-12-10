@@ -151,6 +151,7 @@ body {
 .site-main input[type="text"],
 .site-main input[type="email"],
 .site-main input[type="password"],
+.site-main .post-game-select,
 .site-main textarea {
   display: block;
   width: 100%;
@@ -168,6 +169,7 @@ body {
 }
 
 .site-main input:focus,
+.site-main .post-game-select:focus,
 .site-main textarea:focus {
   outline: 2px solid #3979ad;
   outline-offset: 2px;

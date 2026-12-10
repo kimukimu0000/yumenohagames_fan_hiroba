@@ -12,6 +12,12 @@
   </div>
 
   <div>
+    <%= f.label :game_id, "関連ゲーム（任意）" %>
+    <%= f.collection_select :game_id, @games, :id, :title,
+                            { include_blank: "選択しない" }, class: "post-game-select" %>
+  </div>
+
+  <div>
     <%= f.label :tag_list, "タグ（任意）" %>
     <%= f.text_field :tag_list, placeholder: "感想、攻略、ゲーム",
                      aria: { describedby: "post-tag-help" } %>

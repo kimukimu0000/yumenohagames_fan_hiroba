@@ -25,7 +25,7 @@ class BookmarksController < ApplicationController
   def return_path
     case params[:return_to]
     when "posts"
-      posts_path(params.permit(:keyword, :tag).to_h)
+      posts_path(params.permit(:keyword, :tag, :game).to_h)
     when "saved"
       saved_posts_path
     else

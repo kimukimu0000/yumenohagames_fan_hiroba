@@ -18,9 +18,16 @@ class GroupsController < ApplicationController
     end
   end
 
-     def show
+  def show
     @group = Group.find(params[:id])
     @membership = @group.group_members.find_by(user: Current.user)
+
+    if @membership&.approved? && !Current.user.guest?
+      approved_user_ids = @group.group_members.approved.select(:user_id)
+      @member_posts = Post.where(user_id: approved_user_ids)
+                          .preload(:user, :tags)
+                          .order(created_at: :desc, id: :desc)
+    end
 
     if @group.creator_id == Current.user.id
       @pending_memberships = @group.group_members.pending.includes(:user).order(:created_at, :id)

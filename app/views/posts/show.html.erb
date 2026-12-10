@@ -7,6 +7,10 @@
   <p class="small text-body-secondary mb-2">投稿者：<%= link_to @post.user.name, user_path(@post.user) %></p>
   <h1 class="h2 mb-3"><%= @post.title %></h1>
 
+  <% if @post.game %>
+    <p class="small mb-3">関連ゲーム：<%= link_to @post.game.title, game_path(@post.game.slug) %></p>
+  <% end %>
+
   <div>
     <%= simple_format(@post.body, class: "mb-2") %>
   </div>

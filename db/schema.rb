@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.1].define(version: 2026_12_08_102100) do
+ActiveRecord::Schema[8.1].define(version: 2026_12_10_013000) do
   create_table "active_storage_attachments", force: :cascade do |t|
     t.string "name", null: false
     t.string "record_type", null: false
@@ -110,6 +110,8 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_08_102100) do
     t.text "body", null: false
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
+    t.integer "game_id"
+    t.index ["game_id"], name: "index_posts_on_game_id"
     t.index ["user_id"], name: "index_posts_on_user_id"
   end
 
@@ -150,6 +152,7 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_08_102100) do
   add_foreign_key "groups", "users", column: "creator_id", on_delete: :nullify
   add_foreign_key "post_taggings", "posts"
   add_foreign_key "post_taggings", "tags"
+  add_foreign_key "posts", "games", on_delete: :nullify
   add_foreign_key "posts", "users"
   add_foreign_key "sessions", "users"
 end

@@ -30,6 +30,18 @@
   <% end %>
 </article>
 
+<section aria-labelledby="member-posts-heading" class="mb-4">
+  <h2 id="member-posts-heading" class="h4 mb-3">メンバーの投稿</h2>
+
+  <% if @member_posts.nil? %>
+    <p class="text-body-secondary">承認済みのメンバーが閲覧できます。</p>
+  <% elsif @member_posts.empty? %>
+    <p class="text-body-secondary">メンバーの投稿はまだありません。</p>
+  <% else %>
+    <%= render partial: "posts/post", collection: @member_posts, locals: { heading_level: :h3 } %>
+  <% end %>
+</section>
+
 <% if @pending_memberships %>
   <section aria-labelledby="pending-memberships-heading" class="border rounded p-3 p-md-4">
     <h2 id="pending-memberships-heading" class="h4 mb-3">参加申請一覧</h2>

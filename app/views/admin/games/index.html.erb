@@ -1,0 +1,36 @@
+<%= render "shared/bootstrap_stylesheet" %>
+<h1 class="mb-4">ゲーム管理</h1>
+
+<%= render "shared/notice", notice: notice %>
+<p><%= link_to "ゲームを追加する", new_admin_game_path, class: "btn btn-primary" %></p>
+
+<% if @games.empty? %>
+  <p>ゲームはまだありません。</p>
+<% else %>
+  <div class="table-responsive">
+    <table class="table align-middle">
+      <thead>
+        <tr>
+          <th scope="col">ゲームタイトル</th>
+          <th scope="col">ジャンル</th>
+          <th scope="col">操作</th>
+        </tr>
+      </thead>
+      <tbody>
+        <% @games.each do |game| %>
+          <tr>
+            <td><%= link_to game.title, game_path(game.slug) %></td>
+            <td><%= game.genre %></td>
+            <td>
+              <%= button_to "削除", admin_game_path(game), method: :delete,
+                            class: "btn btn-sm btn-outline-danger",
+                            form: { data: { turbo_confirm: "「#{game.title}」を削除しますか？ 関連投稿は残ります。" } } %>
+            </td>
+          </tr>
+        <% end %>
+      </tbody>
+    </table>
+  </div>
+<% end %>
+
+<p><%= link_to "管理者画面に戻る", admin_login_path %></p>

@@ -1,5 +1,7 @@
 Rails.application.routes.draw do
-  resources :games, only: %i[index show], param: :slug
+  resources :games, only: %i[index show], param: :slug do
+    get :cover, on: :member
+  end
 
   resource :session
   resource :guest_session, only: :create
@@ -16,6 +18,7 @@ Rails.application.routes.draw do
           resources :users, only: %i[index show update]
             resources :comments, only: %i[index destroy]
                   resources :groups, only: %i[index destroy]
+    resources :games, only: %i[new create]
    end
 
       resources :groups, only: %i[index create show] do

@@ -24,6 +24,9 @@ class AdminSessionsTest < ActionDispatch::IntegrationTest
     follow_redirect!
     assert_select "a[href=?]", admin_users_path, text: "会員一覧"
     assert_select "form[action=?]", admin_login_path, count: 0
+
+    get admin_users_path
+    assert_select "a[href=?]", admin_login_path, text: "管理者画面に戻る"
   end
 
   test "管理者はログインしてログアウトできる" do

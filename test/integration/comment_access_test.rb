@@ -86,22 +86,17 @@ class CommentAccessTest < ActionDispatch::IntegrationTest
     assert Comment.exists?(comment.id)
   end
 
-    test "ゲストログイン後にコメントを投稿できる" do
+  test "ゲストログイン後もコメントを投稿できない" do
     delete session_path
     post guest_session_path
 
-    body = "ゲストの投稿確認用コメントです"
-
-    assert_difference -> { @post.comments.count }, 1 do
+    assert_no_difference "Comment.count" do
       post post_comments_path(@post), params: {
-        comment: { body: body }
+        comment: { body: "ゲストの投稿確認用コメントです" }
       }
     end
 
-    assert_redirected_to post_path(@post)
-
-    comment = @post.comments.find_by!(body: body)
-    assert_not_equal @user.id, comment.user_id
+    assert_response :forbidden
   end
 
   test "未ログインではコメントを投稿できない" do

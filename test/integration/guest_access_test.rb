@@ -14,6 +14,24 @@ class GuestAccessTest < ActionDispatch::IntegrationTest
     assert_response :success
   end
 
+  test "ゲストのログイン状態は折りたたみメニューの外に表示される" do
+    [ root_path, games_path, posts_path, post_path(posts(:one)), mypage_path ].each do |path|
+      get path
+      assert_response :success
+      assert_select ".site-header > .site-guest-status", text: "ゲストログイン中です"
+      assert_select ".site-nav span", text: "ログイン中", count: 0
+    end
+
+    delete session_path
+    get root_path
+    assert_select ".site-guest-status", count: 0
+
+    post session_path, params: { email_address: users(:one).email_address, password: "password" }
+    get root_path
+    assert_select ".site-guest-status", count: 0
+    assert_select ".site-nav span", text: "ログイン中"
+  end
+
   test "ゲストはユーザー情報の編集画面を開けない" do
     get edit_mypage_path
 
@@ -47,5 +65,57 @@ class GuestAccessTest < ActionDispatch::IntegrationTest
 
     assert_redirected_to mypage_path
     assert User.exists?(@guest.id)
+  end
+
+  test "ゲストは投稿とコメントを閲覧できるがフォームは表示されない" do
+    post = posts(:one)
+    get posts_path
+    assert_response :success
+    assert_select "a[href=?]", post_path(post)
+    assert_select "a[href=?]", new_post_path, count: 0
+
+    get mypage_path
+    assert_select "a[href=?]", new_post_path, count: 0
+
+    get post_path(post)
+    assert_response :success
+    assert_select "h1", text: post.title
+    assert_select "#comments-heading", text: "コメント一覧"
+    assert_select "form[action=?]", post_comments_path(post), count: 0
+  end
+
+  test "ゲストは直接リクエストしても投稿を作成できない" do
+    get new_post_path
+    assert_response :forbidden
+
+    assert_no_difference "Post.count" do
+      post posts_path, params: { post: { title: "ゲスト投稿", body: "投稿本文" } }
+    end
+    assert_response :forbidden
+  end
+
+  test "これまでのゲスト投稿とコメントは閲覧でき、編集や削除はできない" do
+    post = @guest.posts.create!(title: "既存のゲスト投稿", body: "投稿本文")
+    comment = post.comments.create!(user: @guest, body: "既存のゲストコメント")
+
+    get post_path(post)
+    assert_response :success
+    assert_select "p", text: comment.body
+    assert_select "a[href=?]", edit_post_path(post), count: 0
+    assert_select "form[action=?]", post_path(post), count: 0
+    assert_select "form[action=?]", post_comment_path(post, comment), count: 0
+
+    get edit_post_path(post)
+    assert_response :forbidden
+    patch post_path(post), params: { post: { title: "変更" } }
+    assert_response :forbidden
+    assert_equal "既存のゲスト投稿", post.reload.title
+
+    assert_no_difference [ "Post.count", "Comment.count" ] do
+      delete post_comment_path(post, comment)
+      assert_response :forbidden
+      delete post_path(post)
+      assert_response :forbidden
+    end
   end
 end

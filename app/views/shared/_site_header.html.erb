@@ -1,3 +1,6 @@
+<% signed_in = authenticated? %>
+<% guest = signed_in && Current.user.guest? %>
+
 <header class="site-header"
         data-controller="site-navigation"
         data-action="keydown.esc->site-navigation#dismiss turbo:before-cache@document->site-navigation#collapse">
@@ -17,14 +20,16 @@
     <%= link_to "このサイトについて", about_path %>
     <%= link_to "ゲーム一覧", games_path %>
 
-    <% if authenticated? %>
+    <% if signed_in %>
       <%= link_to "マイページ", mypage_path %>
       <%= link_to "ユーザー検索", users_path %>
       <%= link_to "グループ", groups_path %>
-      <%= link_to "新規投稿", new_post_path %>
+      <%= link_to "新規投稿", new_post_path unless guest %>
       <%= link_to "投稿一覧", posts_path %>
-      <%= link_to "保存した投稿", saved_posts_path unless Current.user.guest? %>
-      <span>ログイン中</span>
+      <%= link_to "保存した投稿", saved_posts_path unless guest %>
+      <% unless guest %>
+        <span>ログイン中</span>
+      <% end %>
 
       <%= button_to "ログアウト", session_path, method: :delete %>
     <% else %>
@@ -32,4 +37,8 @@
       <%= link_to "ログイン", new_session_path %>
     <% end %>
   </nav>
+
+  <% if guest %>
+    <span class="site-guest-status">ゲストログイン中です</span>
+  <% end %>
 </header>

@@ -1,4 +1,5 @@
 class PostsController < ApplicationController
+  before_action :require_member, only: %i[saved new create edit update destroy]
   before_action :set_owned_post, only: %i[edit update destroy]
   before_action :set_selected_game, only: %i[index new]
   before_action :load_game_options, only: %i[new create edit update]
@@ -12,8 +13,6 @@ class PostsController < ApplicationController
   end
 
   def saved
-    return head :forbidden if Current.user.guest?
-
     load_post_cards(Current.user.bookmarked_posts.order(Bookmark.arel_table[:id].desc))
   end
 

@@ -14,10 +14,6 @@ class BookmarksController < ApplicationController
 
   private
 
-  def require_member
-    head :forbidden if Current.user.guest?
-  end
-
   def set_post
     @post = Post.find(params[:post_id])
   end

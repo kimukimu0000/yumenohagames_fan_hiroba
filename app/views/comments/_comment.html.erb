@@ -2,7 +2,7 @@
   <p class="small text-body-secondary mb-2">投稿者：<%= comment.user.name %></p>
   <%= simple_format(comment.body, class: "mb-2") %>
 
-  <% if comment.user_id == Current.user.id %>
+  <% if !Current.user.guest? && comment.user_id == Current.user.id %>
     <%= button_to "コメントを削除する",
                   post_comment_path(post, comment),
                   method: :delete,

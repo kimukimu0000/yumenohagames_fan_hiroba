@@ -1,4 +1,6 @@
 class CommentsController < ApplicationController
+  before_action :require_member, only: %i[create destroy]
+
   def create
     @post = Post.find(params[:post_id])
     @comment = @post.comments.build(comment_params)

@@ -1,5 +1,7 @@
 <h1>会員詳細</h1>
 
+<%= render "shared/notice", notice: notice %>
+
 <dl>
   <dt>会員名</dt>
   <dd><%= @user.name %></dd>
@@ -16,6 +18,11 @@
                 admin_user_path(@user),
                 method: :patch,
                 form: { data: { turbo_confirm: "この会員を利用停止にしますか？" } } %>
+<% else %>
+  <%= button_to "利用停止を解除する",
+                reactivate_admin_user_path(@user),
+                method: :patch,
+                form: { data: { turbo_confirm: "この会員の利用停止を解除しますか？" } } %>
 <% end %>
 
 <p><%= link_to "会員一覧に戻る", admin_users_path %></p>

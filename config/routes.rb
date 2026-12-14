@@ -15,7 +15,9 @@ Rails.application.routes.draw do
      post "login", to: "sessions#create"
       delete "logout", to: "sessions#destroy", as: :logout
         resources :users, only: :index
-          resources :users, only: %i[index show update]
+    resources :users, only: %i[index show update] do
+      patch :reactivate, on: :member
+    end
             resources :comments, only: %i[index destroy]
                   resources :groups, only: %i[index destroy]
     resources :games, only: %i[new create]

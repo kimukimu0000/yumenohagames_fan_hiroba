@@ -63,7 +63,8 @@ body {
   color: #287565;
 }
 
-.site-nav span {
+.site-nav span,
+.site-guest-status {
   color: #596b7b;
   font-size: 14px;
 }
@@ -124,6 +125,11 @@ body {
 
   .site-header--collapsible .site-nav-toggle[aria-expanded="false"] + .site-nav {
     display: none;
+  }
+
+  .site-guest-status {
+    grid-column: 1 / -1;
+    grid-row: 2;
   }
 
   .site-nav {

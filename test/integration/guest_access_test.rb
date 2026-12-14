@@ -14,6 +14,24 @@ class GuestAccessTest < ActionDispatch::IntegrationTest
     assert_response :success
   end
 
+  test "ゲストのログイン状態は折りたたみメニューの外に表示される" do
+    [ root_path, games_path, posts_path, post_path(posts(:one)), mypage_path ].each do |path|
+      get path
+      assert_response :success
+      assert_select ".site-header > .site-guest-status", text: "ゲストログイン中です"
+      assert_select ".site-nav span", text: "ログイン中", count: 0
+    end
+
+    delete session_path
+    get root_path
+    assert_select ".site-guest-status", count: 0
+
+    post session_path, params: { email_address: users(:one).email_address, password: "password" }
+    get root_path
+    assert_select ".site-guest-status", count: 0
+    assert_select ".site-nav span", text: "ログイン中"
+  end
+
   test "ゲストはユーザー情報の編集画面を開けない" do
     get edit_mypage_path
 

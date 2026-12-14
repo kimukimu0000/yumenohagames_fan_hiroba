@@ -1,0 +1,41 @@
+<%= render "shared/bootstrap_stylesheet" %>
+<h1 class="mb-4">投稿管理</h1>
+
+<%= render "shared/notice", notice: notice %>
+
+<% if @posts.empty? %>
+  <p>投稿はまだありません。</p>
+<% else %>
+  <div class="table-responsive">
+    <table class="table align-middle">
+      <thead>
+        <tr>
+          <th scope="col">投稿タイトル</th>
+          <th scope="col">投稿者</th>
+          <th scope="col">操作</th>
+        </tr>
+      </thead>
+      <tbody>
+        <% @posts.each do |post| %>
+          <tr>
+            <td>
+              <strong><%= post.title %></strong>
+              <details>
+                <summary>本文を見る</summary>
+                <%= simple_format(h(post.body)) %>
+              </details>
+            </td>
+            <td><%= post.user.name %></td>
+            <td>
+              <%= button_to "削除", admin_post_path(post), method: :delete,
+                            class: "btn btn-sm btn-outline-danger",
+                            form: { data: { turbo_confirm: "「#{post.title}」を削除しますか？ コメントと添付画像も削除されます。" } } %>
+            </td>
+          </tr>
+        <% end %>
+      </tbody>
+    </table>
+  </div>
+<% end %>
+
+<p><%= link_to "管理者画面に戻る", admin_login_path %></p>

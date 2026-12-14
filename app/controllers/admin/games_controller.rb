@@ -1,5 +1,9 @@
 class Admin
   class GamesController < BaseController
+    def index
+      @games = Game.order(:title, :id)
+    end
+
     def new
       @game = Game.new
     end
@@ -15,6 +19,12 @@ class Admin
       else
         render :new, status: :unprocessable_entity
       end
+    end
+
+    def destroy
+      Game.find(params[:id]).destroy!
+
+      redirect_to admin_games_path, notice: "ゲームを削除しました。", status: :see_other
     end
   end
 end

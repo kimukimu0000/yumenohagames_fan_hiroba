@@ -20,7 +20,8 @@ Rails.application.routes.draw do
     end
             resources :comments, only: %i[index destroy]
                   resources :groups, only: %i[index destroy]
-    resources :games, only: %i[new create]
+    resources :games, only: %i[index new create destroy]
+    resources :posts, only: %i[index destroy]
    end
 
       resources :groups, only: %i[index create show] do

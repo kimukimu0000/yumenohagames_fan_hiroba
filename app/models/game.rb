@@ -1,6 +1,27 @@
 class Game < ApplicationRecord
-  has_many :posts
+  COVER_CONTENT_TYPES = %w[image/jpeg image/png image/webp].freeze
+  COVER_MAX_SIZE = 5.megabytes
 
-  validates :title, :slug, :cover_image, presence: true
+  has_many :posts
+  has_one_attached :cover
+
+  validates :title, :slug, presence: true
+  validates :title, :genre, length: { maximum: 255 }
+  validates :synopsis, length: { maximum: 10_000 }
   validates :slug, uniqueness: true
+  validate :cover_limits
+
+  private
+
+  def cover_limits
+    return unless cover.attached?
+
+    if COVER_CONTENT_TYPES.exclude?(cover.content_type)
+      errors.add(:base, "カバー画像はJPEG・PNG・WebPのいずれかを選んでください。")
+    end
+
+    if cover.byte_size > COVER_MAX_SIZE
+      errors.add(:base, "カバー画像は5MB以内にしてください。")
+    end
+  end
 end

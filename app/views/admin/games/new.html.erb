@@ -1,0 +1,37 @@
+<%= render "shared/bootstrap_stylesheet" %>
+<h1 class="mb-4">ゲームを追加する</h1>
+
+<%= render "shared/form_errors", record: @game %>
+
+<%= form_with model: [:admin, @game] do |form| %>
+  <div class="mb-3">
+    <%= form.label :title, "ゲームタイトル（必須）", class: "form-label" %>
+    <%= form.text_field :title, required: true, maxlength: 255, class: "form-control" %>
+  </div>
+
+  <div class="mb-3">
+    <%= form.label :genre, "ジャンル", class: "form-label" %>
+    <%= form.text_field :genre, maxlength: 255, class: "form-control" %>
+  </div>
+
+  <div class="mb-3">
+    <%= form.label :released_on, "発売日", class: "form-label" %>
+    <%= form.date_field :released_on, class: "form-control" %>
+  </div>
+
+  <div class="mb-3">
+    <%= form.label :synopsis, "あらすじ", class: "form-label" %>
+    <%= form.text_area :synopsis, rows: 5, maxlength: 10000, class: "form-control" %>
+  </div>
+
+  <div class="mb-3">
+    <%= form.label :cover, "カバー画像（任意）", class: "form-label" %>
+    <%= form.file_field :cover, class: "form-control", accept: Game::COVER_CONTENT_TYPES.join(","),
+                        aria: { describedby: "game-cover-help" } %>
+    <p id="game-cover-help" class="form-text">JPEG・PNG・WebP、5MBまで。入力エラーのあとには画像を選び直してください。</p>
+  </div>
+
+  <%= form.submit "登録して公開する", class: "btn btn-primary" %>
+<% end %>
+
+<p class="mt-3"><%= link_to "管理者画面に戻る", admin_login_path %></p>

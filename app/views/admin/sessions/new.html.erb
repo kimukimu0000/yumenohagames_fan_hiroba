@@ -5,6 +5,7 @@
     <p><%= link_to "会員一覧", admin_users_path %></p>
       <p><%= link_to "コメント管理", admin_comments_path %></p>
       <p><%= link_to "グループ管理", admin_groups_path %></p>
+  <p><%= link_to "ゲームを追加する", new_admin_game_path %></p>
   <%= button_to "ログアウト", admin_logout_path, method: :delete %>
 <% else %>
   <% if @login_error %>

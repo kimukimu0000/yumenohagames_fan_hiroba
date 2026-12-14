@@ -1,15 +1,19 @@
 <%= render "shared/bootstrap_stylesheet" %>
 <% content_for :title, "#{@game.title} | ユメノハゲームズファン広場" %>
 
+<%= render "shared/notice", notice: notice %>
 <p class="mb-3"><%= link_to "ゲーム一覧に戻る", games_path %></p>
 <h1 class="text-center mb-4"><%= @game.title %></h1>
 
 <article>
   <div class="row g-4">
-    <div class="col-12 col-md-7">
-      <%= image_tag @game.cover_image, alt: "#{@game.title}のカバー画像", class: "img-fluid rounded border" %>
-    </div>
-    <div class="col-12 col-md-5">
+    <% cover = game_cover_source(@game) %>
+    <% if cover %>
+      <div class="col-12 col-md-7">
+        <%= image_tag cover, alt: "#{@game.title}のカバー画像", class: "img-fluid rounded border" %>
+      </div>
+    <% end %>
+    <div class="col-12<%= " col-md-5" if cover %>">
       <dl>
         <% if @game.genre.present? %>
           <dt>ジャンル</dt>
@@ -25,8 +29,10 @@
           </dd>
         <% end %>
       </dl>
-      <h2 class="h5">あらすじ</h2>
-      <p><%= @game.synopsis %></p>
+      <% if @game.synopsis.present? %>
+        <h2 class="h5">あらすじ</h2>
+        <p><%= @game.synopsis %></p>
+      <% end %>
     </div>
   </div>
 </article>

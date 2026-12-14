@@ -2,9 +2,7 @@
 
 <div class="d-flex flex-wrap align-items-center justify-content-between gap-2 mb-3">
   <h1 class="mb-0"><%= @game ? "#{@game.title}の投稿一覧" : "投稿一覧" %></h1>
-  <% unless Current.user.guest? %>
-    <%= link_to "新規投稿", new_post_path(game: @game&.slug), class: "btn btn-primary" %>
-  <% end %>
+  <%= link_to "新規投稿", new_post_path(game: @game&.slug), class: "btn btn-primary" %>
 </div>
 
 <% if @game %>

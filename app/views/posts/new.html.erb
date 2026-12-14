@@ -1,6 +1,11 @@
 <h1>新規投稿</h1>
 
-<%= render "posts/form", post: @post, submit_label: "投稿する" %>
+<% guest = Current.user.guest? %>
+<% if guest %>
+  <p>投稿するには、ゲストからログアウトして会員アカウントでログインしてください。</p>
+<% end %>
+
+<%= render "posts/form", post: @post, submit_label: "投稿する", disabled: guest %>
 
 <p>
   <%= link_to "投稿一覧へ戻る", posts_path %>

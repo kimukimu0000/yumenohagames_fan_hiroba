@@ -23,9 +23,7 @@
 
 <h2>自分の投稿</h2>
 
-<% unless @user.guest? %>
-  <p><%= link_to "新規投稿", new_post_path %></p>
-<% end %>
+<p><%= link_to "新規投稿", new_post_path %></p>
 
 <% if @posts.any? %>
   <% @posts.each do |post| %>

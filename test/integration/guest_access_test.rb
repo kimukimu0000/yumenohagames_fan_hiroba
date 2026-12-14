@@ -67,15 +67,15 @@ class GuestAccessTest < ActionDispatch::IntegrationTest
     assert User.exists?(@guest.id)
   end
 
-  test "ゲストは投稿とコメントを閲覧できるがフォームは表示されない" do
+  test "ゲストは投稿とコメントを閲覧できるがコメントフォームは表示されない" do
     post = posts(:one)
     get posts_path
     assert_response :success
     assert_select "a[href=?]", post_path(post)
-    assert_select "a[href=?]", new_post_path, count: 0
+    assert_select "a[href=?]", new_post_path, text: "新規投稿"
 
     get mypage_path
-    assert_select "a[href=?]", new_post_path, count: 0
+    assert_select "a[href=?]", new_post_path, text: "新規投稿"
 
     get post_path(post)
     assert_response :success
@@ -84,9 +84,19 @@ class GuestAccessTest < ActionDispatch::IntegrationTest
     assert_select "form[action=?]", post_comments_path(post), count: 0
   end
 
-  test "ゲストは直接リクエストしても投稿を作成できない" do
+  test "ゲストは新規投稿画面を見られるが直接リクエストしても投稿を作成できない" do
     get new_post_path
-    assert_response :forbidden
+    assert_response :success
+    assert_select "h1", text: "新規投稿"
+    assert_select "p", text: /会員アカウントでログイン/
+    assert_select "form[action=?]", posts_path do
+      assert_select "input[name='post[title]'][disabled]"
+      assert_select "textarea[name='post[body]'][disabled]"
+      assert_select "select[name='post[game_id]'][disabled]"
+      assert_select "input[name='post[tag_list]'][disabled]"
+      assert_select "input[type=file][disabled]"
+      assert_select "input[type=submit][disabled]"
+    end
 
     assert_no_difference "Post.count" do
       post posts_path, params: { post: { title: "ゲスト投稿", body: "投稿本文" } }

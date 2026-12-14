@@ -1,32 +1,33 @@
 <%= render "shared/form_errors", record: post %>
+<% disabled = local_assigns.fetch(:disabled, false) %>
 
 <%= form_with model: post do |f| %>
   <div>
     <%= f.label :title, "タイトル" %><br>
-    <%= f.text_field :title %>
+    <%= f.text_field :title, disabled: disabled %>
   </div>
 
   <div>
     <%= f.label :body, "本文" %><br>
-    <%= f.text_area :body, rows: 8 %>
+    <%= f.text_area :body, rows: 8, disabled: disabled %>
   </div>
 
   <div>
     <%= f.label :game_id, "関連ゲーム（任意）" %>
     <%= f.collection_select :game_id, @games, :id, :title,
-                            { include_blank: "選択しない" }, class: "post-game-select" %>
+                            { include_blank: "選択しない" }, class: "post-game-select", disabled: disabled %>
   </div>
 
   <div>
     <%= f.label :tag_list, "タグ（任意）" %>
-    <%= f.text_field :tag_list, placeholder: "感想、攻略、ゲーム",
+    <%= f.text_field :tag_list, placeholder: "感想、攻略、ゲーム", disabled: disabled,
                      aria: { describedby: "post-tag-help" } %>
     <p id="post-tag-help">複数のタグは読点（、）かカンマで区切ってください。</p>
   </div>
 
   <div data-controller="post-image-picker" data-post-image-picker-limit-value="<%= Post::IMAGE_MAX_COUNT %>">
     <%= f.label :images, "画像（任意）" %>
-    <%= f.file_field :images, multiple: true, include_hidden: false,
+    <%= f.file_field :images, multiple: true, include_hidden: false, disabled: disabled,
                      accept: Post::IMAGE_CONTENT_TYPES.join(","), aria: { describedby: "post-image-help" },
                      data: { post_image_picker_target: "input", action: "change->post-image-picker#add" } %>
     <p id="post-image-help">
@@ -59,6 +60,6 @@
   </div>
 
   <div>
-    <%= f.submit submit_label %>
+    <%= f.submit submit_label, disabled: disabled %>
   </div>
 <% end %>

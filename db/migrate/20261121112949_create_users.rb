@@ -1,3 +1,4 @@
+# DB構造を変更する履歴。対象はusers。適用順はファイル名の日時で決まる。
 class CreateUsers < ActiveRecord::Migration[8.0]
   def change
     create_table :users do |t|

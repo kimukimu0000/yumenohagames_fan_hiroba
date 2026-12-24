@@ -1,3 +1,4 @@
+# 自動テスト。主な確認項目は「会員がグループを作成すると本人が作成者になる」「グループを名前で検索して詳細を開ける」「ゲストはグループを閲覧できるが作成できない」。
 require "test_helper"
 
 class GroupsTest < ActionDispatch::IntegrationTest

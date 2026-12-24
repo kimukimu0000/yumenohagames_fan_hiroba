@@ -1,3 +1,4 @@
+# 自動テスト。主な確認項目は「seed creates related demo records once and authenticates demo users」「seed preserves existing profiles passwords posts and unrelated records」「production seed makes no database changes」。
 require "test_helper"
 
 class DevelopmentSeedsTest < ActiveSupport::TestCase

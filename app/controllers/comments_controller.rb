@@ -1,6 +1,8 @@
+# 投稿に属するコメントの作成・削除。投稿者はCurrent.userから決め、一般会員による削除は自分のコメントに限定する。
 class CommentsController < ApplicationController
   before_action :require_member, only: %i[create destroy]
 
+  # 親投稿とログイン会員にコメントを紐づけて保存する。
   def create
     @post = Post.find(params[:post_id])
     @comment = @post.comments.build(comment_params)
@@ -17,6 +19,7 @@ class CommentsController < ApplicationController
     end
   end
 
+    # 親投稿に属する自分のコメントだけを取得して削除する。
     def destroy
     @post = Post.find(params[:post_id])
     @comment = @post.comments.where(user: Current.user).find(params[:id])
@@ -30,6 +33,7 @@ class CommentsController < ApplicationController
 
   private
 
+  # コメント入力で受け付ける項目を本文に限定する。
   def comment_params
     params.require(:comment).permit(:body)
   end

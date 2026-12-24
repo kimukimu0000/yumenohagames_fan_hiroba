@@ -1,3 +1,4 @@
+# DB構造を変更する履歴。対象はsessions。適用順はファイル名の日時で決まる。
 class CreateSessions < ActiveRecord::Migration[8.0]
   def change
     create_table :sessions do |t|

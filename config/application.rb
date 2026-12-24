@@ -1,3 +1,4 @@
+# アプリ全体のRails設定。環境ごとの上書きはconfig/environments内にある。
 require_relative "boot"
 
 require "rails/all"
@@ -12,6 +13,7 @@ module YumenohagamesFanHiroba
     config.load_defaults 8.0
 
     # Post images are served through the authenticated PostsController.
+    # 画像の標準公開ルートを無効化。投稿画像は認証付きimage、ゲームのカバーは公開coverアクションから配信する。
     config.active_storage.draw_routes = false
 
     # Please, add to the `ignore` list any other `lib` subdirectories that do

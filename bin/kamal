@@ -1,4 +1,5 @@
 #!/usr/bin/env ruby
+# Kamalのコマンド入口。
 # frozen_string_literal: true
 
 #

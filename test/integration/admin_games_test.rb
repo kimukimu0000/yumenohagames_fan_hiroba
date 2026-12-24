@@ -1,3 +1,4 @@
+# 自動テスト。主な確認項目は「一般会員はゲーム登録画面を開けず登録もできない」「管理者が画像付きで登録したゲームを未ログインの利用者も閲覧できる」「空のタイトルは保存せずカバー画像を省略して登録できる」。
 require "test_helper"
 
 class AdminGamesTest < ActionDispatch::IntegrationTest

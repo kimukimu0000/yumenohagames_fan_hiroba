@@ -1,3 +1,4 @@
+# 既存の投稿添付画像の関連名をimageからimagesへ移し、複数画像に対応するDB変更。
 class RenamePostImageAttachments < ActiveRecord::Migration[8.1]
   class Attachment < ActiveRecord::Base
     self.table_name = "active_storage_attachments"

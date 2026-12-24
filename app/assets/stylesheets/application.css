@@ -1,3 +1,4 @@
+/* サイト全体の配色・ヘッダー・フォーム・カードを定義する。画面幅に応じた上書きは@media内を参照。 */
 /*
  * This is a manifest file that'll be compiled into application.css.
  *
@@ -24,6 +25,7 @@ body {
   background-color: #fff;
 }
 
+/* 共通ヘッダーは折り返し可能なFlex配置にする。 */
 .site-header {
   font: 16px/1.5 system-ui, sans-serif;
   display: flex;
@@ -47,6 +49,7 @@ body {
   display: none;
 }
 
+/* PC用のメニュー配置。スマホ幅では下の@mediaでGridに切り替える。 */
 .site-nav {
   display: flex;
   flex-wrap: wrap;
@@ -54,6 +57,7 @@ body {
   gap: 12px 20px;
 }
 
+/* PCのゲスト表示ではナビの左余白を伸ばし、メニューと状態表示を右側へ寄せる。 */
 @media (min-width: 768px) {
   .site-nav:has(+ .site-guest-status) {
     margin-inline-start: auto;
@@ -95,6 +99,7 @@ body {
   background-color: #e5eef5;
 }
 
+/* ページ本文の最大幅と中央配置を指定する。 */
 .site-main {
   max-width: 1040px;
   margin: 0 auto;
@@ -106,6 +111,7 @@ body {
   flex-basis: 100%;
 }
 
+/* スマホ用ヘッダー。メニュー開閉ボタンとゲスト状態を配置する。 */
 @media (max-width: 767px) {
   .site-header {
     display: grid;
@@ -154,6 +160,7 @@ body {
   }
 }
 
+/* 狭い画面では本文の左右余白を小さくする。 */
 @media (max-width: 640px) {
   .site-main {
     padding: 24px 16px 48px;
@@ -205,11 +212,13 @@ body {
   background-color: #2c5a7b;
 }
 
+/* ゲストの投稿プレビューなどで、無効な送信ボタンを視覚的に区別する。 */
 .site-main input[type="submit"]:disabled {
   background-color: #596b7b;
   cursor: not-allowed;
 }
 
+/* 保存成功などの通知表示。 */
 .site-main [role="status"] {
   padding: 12px 16px;
   color: #245c40;
@@ -218,6 +227,7 @@ body {
   border-radius: 6px;
 }
 
+/* 入力エラーなどの通知表示。 */
 .site-main [role="alert"] {
   margin-bottom: 24px;
   padding: 12px 16px;

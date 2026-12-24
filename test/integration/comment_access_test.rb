@@ -1,3 +1,4 @@
+# 自動テスト。主な確認項目は「投稿者の指定を書き換えてもログイン中のユーザーで保存される」「投稿詳細にコメントの本文と投稿者名が表示される」「空白だけのコメントは保存できない」。
 require "test_helper"
 
 class CommentAccessTest < ActionDispatch::IntegrationTest

@@ -1,3 +1,4 @@
+# テストで使う会員の固定データ。テストコードからファイル内のラベルで参照する。
 <% password_digest = BCrypt::Password.create("password") %>
 
 one:

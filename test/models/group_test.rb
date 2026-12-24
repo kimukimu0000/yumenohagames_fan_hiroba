@@ -1,3 +1,4 @@
+# 自動テスト。主な確認項目は「作成者が退会してもグループは残る」「作成者がいないグループは新規作成できない」。
 require "test_helper"
 
 class GroupTest < ActiveSupport::TestCase

@@ -1,3 +1,4 @@
+# URLとコントローラーの対応表。admin内は管理者用、posts内は投稿に紐づく画像・保存・コメントの入口。
 Rails.application.routes.draw do
   resources :games, only: %i[index show], param: :slug do
     get :cover, on: :member
@@ -9,6 +10,7 @@ Rails.application.routes.draw do
  root "homes#top"
  get "about", to: "homes#about"
 
+   # 管理者向けURLを/admin以下にまとめ、Admin名前空間のコントローラーへ割り当てる。
    namespace :admin do
     root to: redirect("/admin/login", status: 302)
     get "login", to: "sessions#new", as: :login
@@ -45,6 +47,7 @@ resources :users, only: [ :index, :create, :show ]
 
 get "saved-posts", to: "posts#saved", as: :saved_posts
 
+# 投稿を親にした画像表示・保存・コメントのURLも、このブロック内で定義する。
 resources :posts do
   get :image, on: :member
   resource :bookmark, only: %i[create destroy]

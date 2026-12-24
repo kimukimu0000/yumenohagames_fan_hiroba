@@ -1,3 +1,4 @@
+# 依存パッケージの更新提案をDependabotに依頼する設定。
 version: 2
 updates:
 - package-ecosystem: bundler

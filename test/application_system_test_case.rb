@@ -1,3 +1,4 @@
+# ブラウザを操作するシステムテストの共通設定。
 require "test_helper"
 
 class ApplicationSystemTestCase < ActionDispatch::SystemTestCase

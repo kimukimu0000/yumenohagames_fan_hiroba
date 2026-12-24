@@ -1,3 +1,4 @@
+# Content Security Policyを設定するためのファイル。コメント内の例は実際の制限としては適用されない。
 # Be sure to restart your server when you modify this file.
 
 # Define an application-wide content security policy.

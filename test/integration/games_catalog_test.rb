@@ -1,3 +1,4 @@
+# 自動テスト。主な確認項目は「未ログインでも作品一覧から詳細を開ける」「作品の投稿一覧は作品・キーワード・タグで絞り込み、保存後も絞り込みが残る」「作品を選んで新規投稿でき、編集で関連を解除できる」。
 require "test_helper"
 
 class GamesCatalogTest < ActionDispatch::IntegrationTest

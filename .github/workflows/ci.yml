@@ -1,3 +1,4 @@
+# GitHub Actionsの自動確認。pushやPRを契機に静的解析・スタイル確認・テストを実行する。
 name: CI
 
 on:

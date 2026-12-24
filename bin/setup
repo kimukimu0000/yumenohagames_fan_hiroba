@@ -1,4 +1,5 @@
 #!/usr/bin/env ruby
+# 開発開始に必要なgem・DBなどを準備する。
 require "fileutils"
 
 APP_ROOT = File.expand_path("..", __dir__)

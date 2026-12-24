@@ -1,3 +1,4 @@
+# Railsテストの共通準備。テスト環境を起動し、fixtureと並列実行を設定する。
 ENV["RAILS_ENV"] ||= "test"
 require_relative "../config/environment"
 require "rails/test_help"

@@ -1,4 +1,5 @@
 #!/usr/bin/env ruby
+# HTTP配信を補助するThrusterを起動する入口。
 require "rubygems"
 require "bundler/setup"
 

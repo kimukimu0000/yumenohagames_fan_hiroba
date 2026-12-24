@@ -1,3 +1,4 @@
+# Railsを動かすコンテナイメージの構築手順。ビルド時の準備と実行用の構成を定義する。
 # syntax=docker/dockerfile:1
 # check=error=true
 

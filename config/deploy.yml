@@ -1,3 +1,4 @@
+# Kamalによるデプロイの設定。現在の本番EC2の手動反映手順とは別に管理する。
 # Name of your application. Used to uniquely configure containers.
 service: yumenohagames_fan_hiroba
 

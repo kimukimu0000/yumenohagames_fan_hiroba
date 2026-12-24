@@ -1,3 +1,4 @@
+# DB構造を変更する履歴。対象はgroup_members。適用順はファイル名の日時で決まる。
 class CreateGroupMembers < ActiveRecord::Migration[8.1]
   def up
     create_table :group_members do |t|

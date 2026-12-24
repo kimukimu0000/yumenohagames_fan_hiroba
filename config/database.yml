@@ -1,3 +1,4 @@
+# 開発・テストはSQLite、本番のprimaryは環境変数で指定したMySQLを使う。補助DBには個別のSQLiteを指定。
 # SQLite. Versions 3.8.0 and up are supported.
 #   gem install sqlite3
 #

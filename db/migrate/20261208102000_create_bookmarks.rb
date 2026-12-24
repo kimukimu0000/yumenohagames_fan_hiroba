@@ -1,3 +1,4 @@
+# DB構造を変更する履歴。対象はbookmarks。適用順はファイル名の日時で決まる。
 class CreateBookmarks < ActiveRecord::Migration[8.1]
   def change
     create_table :bookmarks do |t|

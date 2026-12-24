@@ -1,3 +1,4 @@
+# DB構造を変更する履歴。対象はtags・post_taggings。適用順はファイル名の日時で決まる。
 class CreatePostTags < ActiveRecord::Migration[8.1]
   def change
     create_table :tags do |t|

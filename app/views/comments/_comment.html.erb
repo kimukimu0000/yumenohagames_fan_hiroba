@@ -1,3 +1,4 @@
+<%# コメント1件分の表示。削除操作は投稿した本人の一般会員に表示する。 -%>
 <article class="card">
   <p class="small text-body-secondary mb-2">投稿者：<%= comment.user.name %></p>
   <%= simple_format(comment.body, class: "mb-2") %>

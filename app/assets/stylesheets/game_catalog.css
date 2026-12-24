@@ -1,3 +1,4 @@
+/* 共通ヘッダーのブランド名とロゴの配置・画像サイズを指定する。 */
 .site-title.site-brand {
   display: inline-flex;
   align-items: center;

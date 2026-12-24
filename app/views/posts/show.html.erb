@@ -1,3 +1,4 @@
+<%# 投稿本文・添付画像・タグ・保存・コメントを表示する。編集操作は本人の一般会員向け。 -%>
 <%= render "shared/bootstrap_stylesheet" %>
 <%= render "shared/notice", notice: notice %>
 
@@ -15,6 +16,7 @@
     <%= simple_format(@post.body, class: "mb-2") %>
   </div>
 
+<%# 画像ID付きの認証用URLを作り、投稿に添付した順番で画像を表示する。 -%>
   <% attachments = @post.images_attachments.order(:id).to_a %>
   <% if attachments.any? %>
     <div class="post-images">
@@ -28,6 +30,7 @@
   <%= render "posts/tags", tags: @post.tags %>
   <%= render "posts/bookmark", post: @post, count: @bookmark_count, saved: @bookmarked, context: {} %>
 
+<%# 本人へのボタン表示に加えて、コントローラーでもゲストと所有者をチェックする。 -%>
   <% if !Current.user.guest? && @post.user_id == Current.user.id %>
     <div class="d-flex flex-wrap align-items-center justify-content-end gap-3 border-top mt-3 pt-3">
       <%= link_to "編集する", edit_post_path(@post) %>
@@ -50,6 +53,7 @@
   <% end %>
 </section>
 
+<%# ゲストにはコメント入力フォームを表示しない。サーバー側でも送信を拒否する。 -%>
 <% unless Current.user.guest? %>
   <section aria-labelledby="comment-form-heading" class="border rounded p-3 p-md-4">
     <h2 id="comment-form-heading" class="h5 mb-3">コメントを投稿する</h2>

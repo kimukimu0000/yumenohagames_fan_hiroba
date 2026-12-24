@@ -1,3 +1,4 @@
+# 一般会員とは別の管理者アカウント。has_secure_passwordでパスワードの照合を行う。
 class Admin < ApplicationRecord
   has_secure_password
 

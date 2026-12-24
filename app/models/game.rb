@@ -1,3 +1,4 @@
+# ゲームの基本情報とカバー画像を扱う。既存の画像パスcover_imageとアップロード画像coverを使い分ける。
 class Game < ApplicationRecord
   COVER_CONTENT_TYPES = %w[image/jpeg image/png image/webp].freeze
   COVER_MAX_SIZE = 5.megabytes
@@ -13,6 +14,7 @@ class Game < ApplicationRecord
 
   private
 
+  # アップロードしたカバー画像の形式とサイズを検証する。カバーが未添付なら処理を終了する。
   def cover_limits
     return unless cover.attached?
 

@@ -1,3 +1,4 @@
+<%# 投稿の保存数と保存操作。保存ボタンは一般会員向けに表示する。 -%>
 <div class="d-flex flex-wrap align-items-center gap-2 mt-2">
   <% unless Current.user.guest? %>
     <%= button_to saved ? "保存を解除" : "保存する",

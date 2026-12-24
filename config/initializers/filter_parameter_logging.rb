@@ -1,3 +1,4 @@
+# パスワードなどのパラメーターをログ出力時に伏せるための設定。
 # Be sure to restart your server when you modify this file.
 
 # Configure parameters to be partially matched (e.g. passw matches password) and filtered from the log file.

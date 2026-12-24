@@ -1,3 +1,4 @@
+# 定期実行するジョブを定義するための設定。コメント行は設定例。
 # examples:
 #   periodic_cleanup:
 #     class: CleanSoftDeletedRecordsJob

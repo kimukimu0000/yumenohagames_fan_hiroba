@@ -1,3 +1,4 @@
+<%# 参加状況・申請操作・メンバーの投稿・作成者向け申請一覧を表示する。 -%>
 <%= render "shared/bootstrap_stylesheet" %>
 <%= render "shared/notice", notice: notice %>
 <% if alert.present? %>
@@ -33,6 +34,7 @@
 <section aria-labelledby="member-posts-heading" class="mb-4">
   <h2 id="member-posts-heading" class="h4 mb-3">メンバーの投稿</h2>
 
+<%# 投稿欄は承認済みメンバー向け。値がnilなら閲覧条件を満たさず、空配列なら対象の投稿がない。 -%>
   <% if @member_posts.nil? %>
     <p class="text-body-secondary">承認済みのメンバーが閲覧できます。</p>
   <% elsif @member_posts.empty? %>

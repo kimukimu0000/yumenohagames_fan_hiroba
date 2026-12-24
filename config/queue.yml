@@ -1,3 +1,4 @@
+# Solid Queueのワーカーやディスパッチャーの設定。非同期ジョブの実行構成を指定する。
 default: &default
   dispatchers:
     - polling_interval: 1

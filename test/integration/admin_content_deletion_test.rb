@@ -1,3 +1,4 @@
+# 自動テスト。主な確認項目は「管理者がゲームを削除しても関連投稿とコメントは残る」「管理者が投稿を削除するとコメントや画像も削除される」「一般会員は管理一覧を開けずゲームも投稿も削除できない」。
 require "test_helper"
 
 class AdminContentDeletionTest < ActionDispatch::IntegrationTest

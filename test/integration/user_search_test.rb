@@ -1,3 +1,4 @@
+# 自動テスト。主な確認項目は「未ログインではユーザー検索を表示できない」「一覧には登録会員の詳細リンクだけを表示し非公開情報やゲストを含めない」「名前を部分一致で検索し前後の空白を除く」。
 require "test_helper"
 
 class UserSearchTest < ActionDispatch::IntegrationTest

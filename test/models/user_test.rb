@@ -1,3 +1,4 @@
+# 自動テスト。主な確認項目は「名前の一部で検索し一致しない会員は含めない」「空の検索条件では全会員を返す」「LIKEの特殊文字は名前に含まれる文字として検索する」。
 require "test_helper"
 
 class UserTest < ActiveSupport::TestCase

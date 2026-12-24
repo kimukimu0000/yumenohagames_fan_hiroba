@@ -1,3 +1,4 @@
+// PWA向けサービスワーカーの設定例。登録・配信ルートの有効化はroutes.rbを参照する。
 // Add a service worker for processing Web Push notifications:
 //
 // self.addEventListener("push", async (event) => {

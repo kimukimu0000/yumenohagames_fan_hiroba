@@ -1,3 +1,4 @@
+# 自動テスト。主な確認項目は「ゲストとしてログインできる」「ゲストのログイン状態は折りたたみメニューの外に表示される」「ゲストはユーザー情報の編集画面を開けない」。
 require "test_helper"
 
 class GuestAccessTest < ActionDispatch::IntegrationTest

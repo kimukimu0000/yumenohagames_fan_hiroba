@@ -1,3 +1,4 @@
+# 開発環境専用の設定。コードの再読み込みやエラーの表示を調整する。
 require "active_support/core_ext/integer/time"
 
 Rails.application.configure do

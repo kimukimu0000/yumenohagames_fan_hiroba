@@ -1,3 +1,4 @@
+# 自動テスト。主な確認項目は「should get top」「should get about」。
 require "test_helper"
 
 class HomesControllerTest < ActionDispatch::IntegrationTest

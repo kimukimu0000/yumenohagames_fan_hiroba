@@ -1,3 +1,4 @@
+# 公開環境専用の設定。静的ファイル・画像保存・ログ・バックグラウンドジョブなどを指定する。
 require "active_support/core_ext/integer/time"
 
 Rails.application.configure do

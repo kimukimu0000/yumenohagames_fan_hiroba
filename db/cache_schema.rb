@@ -1,3 +1,4 @@
+# Solid Cache用DBの構造。通常の投稿・会員データとは別の接続先。
 ActiveRecord::Schema[7.2].define(version: 1) do
   create_table "solid_cache_entries", force: :cascade do |t|
     t.binary "key", limit: 1024, null: false

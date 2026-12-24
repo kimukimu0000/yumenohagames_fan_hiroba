@@ -1,3 +1,4 @@
+# 自動テスト。主な確認項目は「管理者入口からログイン画面または管理メニューを開ける」「管理者はログインしてログアウトできる」「誤ったパスワードでは管理者ログインできない」。
 require "test_helper"
 
 class AdminSessionsTest < ActionDispatch::IntegrationTest

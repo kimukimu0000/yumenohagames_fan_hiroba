@@ -1,3 +1,4 @@
+<%# 管理者向けゲーム一覧と削除操作。削除の確認文に関連投稿の扱いを表示する。 -%>
 <%= render "shared/bootstrap_stylesheet" %>
 <h1 class="mb-4">ゲーム管理</h1>
 
@@ -22,6 +23,7 @@
             <td><%= link_to game.title, game_path(game.slug) %></td>
             <td><%= game.genre %></td>
             <td>
+<%# ゲーム削除の確認を表示する。関連投稿のgame_idはDB側でNULLになる。 -%>
               <%= button_to "削除", admin_game_path(game), method: :delete,
                             class: "btn btn-sm btn-outline-danger",
                             form: { data: { turbo_confirm: "「#{game.title}」を削除しますか？ 関連投稿は残ります。" } } %>

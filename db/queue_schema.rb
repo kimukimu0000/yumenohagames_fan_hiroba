@@ -1,3 +1,4 @@
+# Solid Queue用DBの構造。ジョブの予約・実行状態などを記録する。
 ActiveRecord::Schema[7.1].define(version: 1) do
   create_table "solid_queue_blocked_executions", force: :cascade do |t|
     t.bigint "job_id", null: false

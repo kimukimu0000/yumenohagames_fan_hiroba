@@ -1,4 +1,5 @@
 #!/usr/bin/env ruby
+# リポジトリの設定でRubyの書式・スタイルを検査する。
 require "rubygems"
 require "bundler/setup"
 

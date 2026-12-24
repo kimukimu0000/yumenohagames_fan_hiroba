@@ -1,3 +1,4 @@
+# Solid Cache用の設定。キャッシュDBに保存するデータの保持条件などを指定する。
 default: &default
   store_options:
     # Cap age of oldest cache entry to fulfill retention policies

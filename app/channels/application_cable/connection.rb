@@ -1,3 +1,4 @@
+# Action Cable接続時に署名付きCookieから会員を識別する処理。
 module ApplicationCable
   class Connection < ActionCable::Connection::Base
     identified_by :current_user

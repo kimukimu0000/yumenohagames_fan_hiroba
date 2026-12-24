@@ -1,3 +1,4 @@
+# 自動テスト。主な確認項目は「管理者はコメント管理を開いてコメントを削除できる」「一般会員は管理者用の一覧を開けずコメントも削除できない」。
 require "test_helper"
 
 class AdminCommentsTest < ActionDispatch::IntegrationTest

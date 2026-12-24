@@ -1,3 +1,4 @@
+# 自動テスト。主な確認項目は「画像3枚を付けた投稿を作成しログイン中に表示できる」「本文だけの更新や画像の追加で既存画像が残り1枚ずつ削除できる」「画像形式が無効な追加と同時に削除を指定しても保存済みの画像が残る」。
 require "test_helper"
 
 class PostImagesTest < ActionDispatch::IntegrationTest

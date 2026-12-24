@@ -1,3 +1,4 @@
+# 自動テスト。主な確認項目は「管理者は会員を利用停止にできる」「管理者が利用停止を解除すると会員はログインし直せる」「停止された会員はログイン状態を継続できず再ログインもできない」。
 require "test_helper"
 
 class AdminUserSuspensionsTest < ActionDispatch::IntegrationTest

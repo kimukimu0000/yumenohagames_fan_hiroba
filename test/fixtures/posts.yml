@@ -1,3 +1,4 @@
+# テストで使う投稿の固定データ。テストコードからファイル内のラベルで参照する。
 # Read about fixtures at https://api.rubyonrails.org/classes/ActiveRecord/FixtureSet.html
 
 one:

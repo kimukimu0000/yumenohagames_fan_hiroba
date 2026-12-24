@@ -1,4 +1,5 @@
 #!/usr/bin/env ruby
+# Railsコードを静的解析するBrakemanの実行入口。
 require "rubygems"
 require "bundler/setup"
 

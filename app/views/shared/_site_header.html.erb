@@ -1,3 +1,4 @@
+<%# 全ページ共通のヘッダー。認証状態とguestフラグでメニュー・ログイン表示を切り替える。 -%>
 <% signed_in = authenticated? %>
 <% guest = signed_in && Current.user.guest? %>
 
@@ -20,6 +21,7 @@
     <%= link_to "このサイトについて", about_path %>
     <%= link_to "ゲーム一覧", games_path %>
 
+<%# ログイン済み・未ログインでメニューを切り替える。 -%>
     <% if signed_in %>
       <%= link_to "マイページ", mypage_path %>
       <%= link_to "ユーザー検索", users_path %>
@@ -38,6 +40,7 @@
     <% end %>
   </nav>
 
+<%# メニューの外に状態を表示し、スマホのメニューが閉じていても確認できるようにする。 -%>
   <% if guest %>
     <span class="site-guest-status">ゲストログイン中です</span>
   <% end %>

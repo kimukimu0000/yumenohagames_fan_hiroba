@@ -1,3 +1,4 @@
+# 非同期ジョブの共通基底。実際のジョブはこのクラスを継承する。
 class ApplicationJob < ActiveJob::Base
   # Automatically retry jobs that encountered a deadlock
   # retry_on ActiveRecord::Deadlocked

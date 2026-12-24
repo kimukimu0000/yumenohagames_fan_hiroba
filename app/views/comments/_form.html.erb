@@ -1,3 +1,4 @@
+<%# 投稿にコメントを追加するフォーム。親のpostと入力中のcommentを受け取る。 -%>
 <%= render "shared/form_errors", record: comment %>
 
 <%= form_with model: [post, comment] do |form| %>

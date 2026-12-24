@@ -1,3 +1,4 @@
+# 自動テスト。主な確認項目は「検索結果のカードから投稿者と投稿詳細を開け、本文の冒頭を読める」。
 require "test_helper"
 
 class PostsControllerTest < ActionDispatch::IntegrationTest

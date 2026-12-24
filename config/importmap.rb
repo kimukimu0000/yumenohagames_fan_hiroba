@@ -1,3 +1,4 @@
+# ブラウザが読み込むJavaScript名と配信ファイルを対応させる設定。
 # Pin npm packages by running ./bin/importmap
 
 pin "application"

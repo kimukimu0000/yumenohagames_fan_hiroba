@@ -1,3 +1,4 @@
+# 作成者の退会後もグループを保持できるようにするDB変更。
 class AllowGroupsWithoutCreator < ActiveRecord::Migration[8.1]
   def up
     remove_foreign_key :groups, :users, column: :creator_id

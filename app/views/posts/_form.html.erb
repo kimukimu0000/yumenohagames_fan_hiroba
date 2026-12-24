@@ -1,6 +1,8 @@
+<%# 新規・編集共通フォーム。ゲストのプレビューではdisabledを受け取り入力を無効にする。 -%>
 <%= render "shared/form_errors", record: post %>
 <% disabled = local_assigns.fetch(:disabled, false) %>
 
+<%# 同じフォームを新規投稿と編集で利用し、保存済みかどうかで送信先をRailsが選ぶ。 -%>
 <%= form_with model: post do |f| %>
   <div>
     <%= f.label :title, "タイトル" %><br>
@@ -25,6 +27,7 @@
     <p id="post-tag-help">複数のタグは読点（、）かカンマで区切ってください。</p>
   </div>
 
+<%# Stimulusの画像選択処理を接続し、上限をモデルの定数から渡す。 -%>
   <div data-controller="post-image-picker" data-post-image-picker-limit-value="<%= Post::IMAGE_MAX_COUNT %>">
     <%= f.label :images, "画像（任意）" %>
     <%= f.file_field :images, multiple: true, include_hidden: false, disabled: disabled,
@@ -37,6 +40,7 @@
     <ul data-post-image-picker-target="list" aria-label="選択中の画像" hidden></ul>
     <output data-post-image-picker-target="message"></output>
 
+<%# 編集時は現在の画像と削除チェック欄を表示する。削除は保存ボタンを押した時点で反映する。 -%>
     <% if post.persisted? %>
       <% attachments = post.images_attachments.order(:id).to_a %>
       <% if attachments.any? %>

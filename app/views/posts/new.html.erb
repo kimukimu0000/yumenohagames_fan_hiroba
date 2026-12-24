@@ -1,3 +1,4 @@
+<%# 新規投稿画面。ゲストには会員ログインの案内と無効化したフォームを表示する。 -%>
 <h1>新規投稿</h1>
 
 <% guest = Current.user.guest? %>
@@ -5,6 +6,7 @@
   <p>投稿するには、ゲストからログアウトして会員アカウントでログインしてください。</p>
 <% end %>
 
+<%# guestの真偽値をdisabledへ渡し、ゲストは画面を見るだけの状態にする。 -%>
 <%= render "posts/form", post: @post, submit_label: "投稿する", disabled: guest %>
 
 <p>

@@ -1,3 +1,4 @@
+# Active Storageの保存先。localはstorage、testはtmp/storageにファイルを保存する。
 test:
   service: Disk
   root: <%= Rails.root.join("tmp/storage") %>

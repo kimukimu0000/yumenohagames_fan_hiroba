@@ -1,3 +1,4 @@
+# 自動テスト。主な確認項目は「投稿一覧と詳細で保存件数と保存状態が一致する」「保存一覧には自分が保存した投稿だけが並び、その場で解除できる」「未ログインとゲストは保存機能を使えない」。
 require "test_helper"
 
 class PostBookmarksAndTagsTest < ActionDispatch::IntegrationTest

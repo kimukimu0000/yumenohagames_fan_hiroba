@@ -1,3 +1,4 @@
+<%# 会員の状態を表示し、利用停止・解除の操作を切り替える。 -%>
 <h1>会員詳細</h1>
 
 <%= render "shared/notice", notice: notice %>
@@ -13,6 +14,7 @@
   <dd><%= @user.is_active? ? "利用中" : "利用停止" %></dd>
 </dl>
 
+<%# 現在の状態に応じて利用停止と解除のボタンを切り替える。 -%>
 <% if @user.is_active? %>
   <%= button_to "利用停止にする",
                 admin_user_path(@user),

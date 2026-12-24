@@ -1,3 +1,4 @@
+# クラス名とテーブル名などの単数形・複数形の変換を追加するための設定。
 # Be sure to restart your server when you modify this file.
 
 # Add new inflection rules using the following format. Inflections

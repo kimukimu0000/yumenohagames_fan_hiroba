@@ -1,3 +1,4 @@
+<%# キーワード・タグ・ゲームで絞り込んだ投稿一覧と新規投稿への導線を表示する。 -%>
 <%= render "shared/bootstrap_stylesheet" %>
 
 <div class="d-flex flex-wrap align-items-center justify-content-between gap-2 mb-3">
@@ -11,6 +12,7 @@
 
 <%= render "shared/notice", notice: notice %>
 
+<%# 現在のゲーム条件も検索先URLに引き継ぐ。 -%>
 <%= render "shared/search_form",
            path: posts_path(game: @game&.slug),
            field: :keyword,

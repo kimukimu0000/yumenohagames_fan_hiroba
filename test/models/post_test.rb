@@ -1,3 +1,4 @@
+# 自動テスト。主な確認項目は「タイトルの一部で検索できる」「本文の一部で検索できる」「キーワードが空欄ならすべての投稿を返す」。
 require "test_helper"
 
 class PostTest < ActiveSupport::TestCase

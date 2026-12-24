@@ -1,3 +1,4 @@
+# DB構造を変更する履歴。対象はactive_storage_blobs・active_storage_attachments・active_storage_variant_records。適用順はファイル名の日時で決まる。
 # This migration comes from active_storage (originally 20170806125915)
 class CreateActiveStorageTables < ActiveRecord::Migration[7.0]
   def change

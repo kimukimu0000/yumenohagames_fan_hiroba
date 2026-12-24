@@ -1,3 +1,4 @@
+# Rails・認証・画像添付・DB接続・テストなどで使うgemを宣言する。依存バージョンの確定値はGemfile.lock。
 source "https://rubygems.org"
 
 # Bundle edge Rails instead: gem "rails", github: "rails/rails", branch: "main"

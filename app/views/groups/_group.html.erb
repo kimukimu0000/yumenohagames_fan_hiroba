@@ -1,3 +1,4 @@
+<%# グループ1件の説明・作成者・参加状況を一覧用に表示する。 -%>
 <article class="card">
   <% membership = memberships_by_group_id[group.id] %>
   <p class="small text-body-secondary mb-2">作成者：<%= group.creator&.name || "退会済み" %></p>

@@ -1,3 +1,4 @@
+# 自動テスト。主な確認項目は「管理者はグループを一覧表示して削除できる」「一般会員は管理者用の一覧を開けず削除もできない」「未ログインでは管理者用の一覧を開けず削除もできない」。
 require "test_helper"
 
 class AdminGroupsTest < ActionDispatch::IntegrationTest

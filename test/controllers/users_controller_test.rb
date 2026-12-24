@@ -1,3 +1,4 @@
+# 自動テスト。主な確認項目は「投稿一覧と詳細の投稿者名からユーザー詳細へ移動できる」「他人の詳細にはその人の投稿だけを表示し非公開情報と編集操作は表示しない」「本人のユーザー詳細から本人の編集画面を開ける」。
 require "test_helper"
 
 class UsersControllerTest < ActionDispatch::IntegrationTest

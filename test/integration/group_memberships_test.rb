@@ -1,3 +1,4 @@
+# 自動テスト。主な確認項目は「グループの作成者は最初から承認済みになる」「会員は参加申請でき、同じ申請を送り直しても1件のまま」「作成者は申請を承認でき、処理済みの申請は上書きされない」。
 require "test_helper"
 
 class GroupMembershipsTest < ActionDispatch::IntegrationTest

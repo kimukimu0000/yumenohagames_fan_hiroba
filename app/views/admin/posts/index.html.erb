@@ -1,44 +1,35 @@
-<%# 管理者向け全投稿一覧。本文を開いて確認でき、コメント・添付画像も含めた削除を行う。 -%>
-<%= render "shared/bootstrap_stylesheet" %>
-<h1 class="mb-4">投稿管理</h1>
+<%# 本文をその場で確認できる管理一覧。削除の確認後、既存の管理者用DELETEルートに送信する。 -%>
+<% content_for :admin_title, "投稿管理" %>
+<% content_for :admin_description, "投稿者と本文を確認し、必要な投稿を削除できます。" %>
 
-<%= render "shared/notice", notice: notice %>
-
-<% if @posts.empty? %>
-  <p>投稿はまだありません。</p>
-<% else %>
-  <div class="table-responsive">
-    <table class="table align-middle">
-      <thead>
-        <tr>
-          <th scope="col">投稿タイトル</th>
-          <th scope="col">投稿者</th>
-          <th scope="col">操作</th>
-        </tr>
-      </thead>
+<section class="admin-panel">
+  <div class="admin-panel-heading"><h2>すべての投稿</h2><span class="admin-result-count"><%= @posts.length %>件</span></div>
+  <% if @posts.empty? %>
+    <div class="admin-empty"><h3>投稿はまだありません。</h3><p>会員が投稿すると、ここに表示されます。</p></div>
+  <% else %>
+    <table class="admin-table admin-content-table">
+      <thead><tr><th scope="col">投稿タイトル・本文</th><th scope="col">投稿者</th><th scope="col">投稿日時</th><th scope="col">操作</th></tr></thead>
       <tbody>
         <% @posts.each do |post| %>
-          <tr>
-            <td>
-              <strong><%= post.title %></strong>
-<%# 管理者が本文をその場で確認できるようにする。 -%>
-              <details>
-                <summary>本文を見る</summary>
-                <%= simple_format(h(post.body)) %>
-              </details>
+          <tr id="post-<%= post.id %>">
+            <td data-label="投稿内容">
+              <div class="admin-content-cell">
+                <strong><%= post.title %></strong>
+                <details class="admin-body-preview"><summary>本文を見る</summary><%= simple_format(h(post.body)) %></details>
+              </div>
             </td>
-            <td><%= post.user.name %></td>
-            <td>
-<%# DELETE送信用フォームを作り、Turboの確認後に管理者用destroyへ送信する。 -%>
+            <td data-label="投稿者"><%= post.user.name %></td>
+            <td data-label="投稿日時" class="admin-muted"><%= tag.time l(post.created_at, format: :long), datetime: post.created_at.iso8601 %></td>
+            <td data-label="操作">
               <%= button_to "削除", admin_post_path(post), method: :delete,
-                            class: "btn btn-sm btn-outline-danger",
+                            class: "admin-button admin-button-danger admin-button-small",
                             form: { data: { turbo_confirm: "「#{post.title}」を削除しますか？ コメントと添付画像も削除されます。" } } %>
             </td>
           </tr>
         <% end %>
       </tbody>
     </table>
-  </div>
-<% end %>
-
-<p><%= link_to "管理者画面に戻る", admin_login_path %></p>
+  <% end %>
+</section>
+<p class="admin-footnote">投稿を削除すると、紐づくコメントと添付画像も削除されます。</p>
+<p class="admin-back-link"><%= link_to "管理者画面に戻る", admin_login_path %></p>

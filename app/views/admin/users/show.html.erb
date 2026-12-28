@@ -1,30 +1,33 @@
-<%# 会員の状態を表示し、利用停止・解除の操作を切り替える。 -%>
-<h1>会員詳細</h1>
-
-<%= render "shared/notice", notice: notice %>
-
-<dl>
-  <dt>会員名</dt>
-  <dd><%= @user.name %></dd>
-
-  <dt>メールアドレス</dt>
-  <dd><%= @user.email_address %></dd>
-
-  <dt>利用状態</dt>
-  <dd><%= @user.is_active? ? "利用中" : "利用停止" %></dd>
-</dl>
-
-<%# 現在の状態に応じて利用停止と解除のボタンを切り替える。 -%>
-<% if @user.is_active? %>
-  <%= button_to "利用停止にする",
-                admin_user_path(@user),
-                method: :patch,
-                form: { data: { turbo_confirm: "この会員を利用停止にしますか？" } } %>
-<% else %>
-  <%= button_to "利用停止を解除する",
-                reactivate_admin_user_path(@user),
-                method: :patch,
-                form: { data: { turbo_confirm: "この会員の利用停止を解除しますか？" } } %>
+<%# 会員情報と状態変更を分けて表示する。停止・解除は既存のPATCHアクションへ送る。 -%>
+<% content_for :admin_title, "会員詳細" %>
+<% content_for :admin_description, "アカウント情報と利用状態を確認できます。" %>
+<% content_for :admin_actions do %>
+  <%= link_to "会員一覧に戻る", admin_users_path, class: "admin-button admin-button-secondary" %>
 <% end %>
 
-<p><%= link_to "会員一覧に戻る", admin_users_path %></p>
+<div class="admin-detail-grid">
+  <section class="admin-panel">
+    <div class="admin-panel-heading"><h2>アカウント情報</h2></div>
+    <dl class="admin-description-list">
+      <div><dt>会員名</dt><dd><%= @user.name %></dd></div>
+      <div><dt>メールアドレス</dt><dd><%= @user.email_address %></dd></div>
+      <div><dt>利用状態</dt><dd><span class="admin-badge <%= @user.is_active? ? "admin-badge-active" : "admin-badge-stopped" %>"><%= @user.is_active? ? "利用中" : "利用停止" %></span></dd></div>
+      <div><dt>登録日時</dt><dd><%= l(@user.created_at, format: :long) %></dd></div>
+    </dl>
+  </section>
+
+  <section class="admin-panel admin-account-action">
+    <h2>利用状態の変更</h2>
+    <% if @user.is_active? %>
+      <p>利用停止にすると、この会員はログインと投稿などの操作ができなくなります。</p>
+      <%= button_to "利用停止にする", admin_user_path(@user), method: :patch,
+                    class: "admin-button admin-button-danger",
+                    form: { data: { turbo_confirm: "この会員を利用停止にしますか？" } } %>
+    <% else %>
+      <p>利用停止を解除すると、会員は再ログインして利用を再開できます。</p>
+      <%= button_to "利用停止を解除する", reactivate_admin_user_path(@user), method: :patch,
+                    class: "admin-button admin-button-primary",
+                    form: { data: { turbo_confirm: "この会員の利用停止を解除しますか？" } } %>
+    <% end %>
+  </section>
+</div>

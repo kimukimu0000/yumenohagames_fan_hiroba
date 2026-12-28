@@ -1,34 +1,29 @@
-<%# 管理者向けコメント一覧と削除操作。 -%>
-<h1>コメント管理</h1>
+<%# コメント本文と対象の投稿を同じ行で確認する。対象投稿のリンクは管理者用の投稿管理へ向ける。 -%>
+<% content_for :admin_title, "コメント管理" %>
+<% content_for :admin_description, "コメントの内容と投稿先を確認できます。" %>
 
-<% if @comments.empty? %>
-  <p>コメントはありません。</p>
-<% else %>
-  <table>
-    <thead>
-      <tr>
-        <th scope="col">コメント投稿者</th>
-        <th scope="col">投稿タイトル</th>
-        <th scope="col">コメント本文</th>
-        <th scope="col">操作</th>
-      </tr>
-    </thead>
-    <tbody>
-      <% @comments.each do |comment| %>
-        <tr>
-          <td><%= comment.user.name %></td>
-          <td><%= comment.post.title %></td>
-          <td><%= simple_format(comment.body) %></td>
-          <td>
-            <%= button_to "削除",
-                          admin_comment_path(comment),
-                          method: :delete,
-                          form: { data: { turbo_confirm: "このコメントを削除しますか？" } } %>
-          </td>
-        </tr>
-      <% end %>
-    </tbody>
-  </table>
-<% end %>
-
-<p><%= link_to "管理者画面に戻る", admin_login_path %></p>
+<section class="admin-panel">
+  <div class="admin-panel-heading"><h2>すべてのコメント</h2><span class="admin-result-count"><%= @comments.length %>件</span></div>
+  <% if @comments.empty? %>
+    <div class="admin-empty"><h3>コメントはありません。</h3><p>会員からのコメントがここに表示されます。</p></div>
+  <% else %>
+    <table class="admin-table admin-content-table">
+      <thead><tr><th scope="col">コメント本文</th><th scope="col">コメント投稿者</th><th scope="col">投稿タイトル</th><th scope="col">操作</th></tr></thead>
+      <tbody>
+        <% @comments.each do |comment| %>
+          <tr>
+            <td data-label="コメント本文"><div class="admin-content-cell"><%= simple_format(h(comment.body)) %></div></td>
+            <td data-label="投稿者"><%= comment.user.name %></td>
+            <td data-label="投稿先"><%= link_to comment.post.title, admin_posts_path(anchor: "post-#{comment.post_id}"), class: "admin-entity-link" %></td>
+            <td data-label="操作">
+              <%= button_to "削除", admin_comment_path(comment), method: :delete,
+                            class: "admin-button admin-button-danger admin-button-small",
+                            form: { data: { turbo_confirm: "このコメントを削除しますか？" } } %>
+            </td>
+          </tr>
+        <% end %>
+      </tbody>
+    </table>
+  <% end %>
+</section>
+<p class="admin-back-link"><%= link_to "管理者画面に戻る", admin_login_path %></p>

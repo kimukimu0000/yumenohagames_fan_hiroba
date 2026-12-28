@@ -1,0 +1,63 @@
+<%# 管理画面専用の共通枠。ログイン前はフォームを中央へ、ログイン後は管理用メニューを表示する。 -%>
+<!DOCTYPE html>
+<html lang="ja">
+  <head>
+    <title><%= content_for(:admin_title) || "管理者ログイン" %> | ユメノハゲームズファン広場</title>
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <%= csrf_meta_tags %>
+    <%= csp_meta_tag %>
+    <link rel="icon" href="/icon.png" type="image/png">
+    <%= stylesheet_link_tag "admin", "data-turbo-track": "reload" %>
+    <%= javascript_importmap_tags %>
+  </head>
+  <body class="admin-body">
+    <% if @admin %>
+      <a href="#admin-main" class="admin-skip-link">本文へ移動する</a>
+      <div class="admin-shell">
+        <%# 既存のStimulusメニューを再利用し、スマホでもキーボードで開閉できるようにする。 -%>
+        <aside class="admin-sidebar" data-controller="site-navigation"
+               data-action="keydown.esc->site-navigation#dismiss turbo:before-cache@document->site-navigation#collapse">
+          <div class="admin-sidebar-heading">
+            <%= link_to admin_login_path, class: "admin-brand" do %>
+              <%= image_tag "games/site-leaf.jpg", alt: "", width: 38, height: 38 %>
+              <span>ユメノハゲームズ<span class="admin-brand-caption">ファン広場 管理コンソール</span></span>
+            <% end %>
+            <button type="button" class="admin-navigation-toggle" aria-expanded="false"
+                    aria-controls="admin-navigation" data-site-navigation-target="toggle"
+                    data-action="site-navigation#toggleMenu">メニュー</button>
+            <%= render "admin/shared/navigation" %>
+          </div>
+          <div class="admin-sidebar-footer">
+            <%= link_to "公開サイトを見る ↗", root_path, class: "admin-public-link" %>
+            <p class="admin-account"><%= @admin.email %></p>
+            <%= button_to "ログアウト", admin_logout_path, method: :delete, class: "admin-logout" %>
+          </div>
+        </aside>
+        <div class="admin-workspace">
+          <div class="admin-topbar">
+            <span>ユメノハゲームズ ファン広場</span>
+            <span class="admin-session-status">管理者ログイン中</span>
+          </div>
+          <main id="admin-main" class="admin-main" tabindex="-1">
+            <header class="admin-page-heading">
+              <div>
+                <p class="admin-breadcrumb">管理コンソール / <%= content_for(:admin_title) %></p>
+                <h1><%= content_for(:admin_title) %></h1>
+                <% if content_for?(:admin_description) %>
+                  <p class="admin-description"><%= content_for(:admin_description) %></p>
+                <% end %>
+              </div>
+              <div class="admin-page-actions"><%= yield :admin_actions %></div>
+            </header>
+            <%= render "shared/notice", notice: notice %>
+            <%= yield %>
+          </main>
+        </div>
+      </div>
+    <% else %>
+      <main class="admin-login-shell">
+        <%= yield %>
+      </main>
+    <% end %>
+  </body>
+</html>

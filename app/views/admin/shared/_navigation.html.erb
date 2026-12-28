@@ -1,0 +1,13 @@
+<%# 現在のコントローラーをメニューの選択状態へ反映する。詳細・登録画面でも同じ管理項目を選択表示する。 -%>
+<nav id="admin-navigation" class="admin-navigation-links" aria-label="管理メニュー">
+  <% [
+    ["管理トップ", admin_login_path, "sessions"],
+    ["会員一覧", admin_users_path, "users"],
+    ["ゲーム管理", admin_games_path, "games"],
+    ["投稿管理", admin_posts_path, "posts"],
+    ["コメント管理", admin_comments_path, "comments"],
+    ["グループ管理", admin_groups_path, "groups"]
+  ].each do |label, path, section| %>
+    <%= link_to label, path, aria: { current: controller_name == section ? "page" : nil } %>
+  <% end %>
+</nav>

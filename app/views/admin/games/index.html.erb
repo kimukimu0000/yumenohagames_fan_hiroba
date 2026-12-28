@@ -1,38 +1,33 @@
-<%# 管理者向けゲーム一覧と削除操作。削除の確認文に関連投稿の扱いを表示する。 -%>
-<%= render "shared/bootstrap_stylesheet" %>
-<h1 class="mb-4">ゲーム管理</h1>
+<%# ゲームの管理一覧。削除時の関連投稿の扱いは操作前に表示する。 -%>
+<% content_for :admin_title, "ゲーム管理" %>
+<% content_for :admin_description, "公開するゲームの登録と削除を行えます。" %>
+<% content_for :admin_actions do %>
+  <%= link_to "ゲームを追加する", new_admin_game_path, class: "admin-button admin-button-primary" %>
+<% end %>
 
-<%= render "shared/notice", notice: notice %>
-<p><%= link_to "ゲームを追加する", new_admin_game_path, class: "btn btn-primary" %></p>
-
-<% if @games.empty? %>
-  <p>ゲームはまだありません。</p>
-<% else %>
-  <div class="table-responsive">
-    <table class="table align-middle">
-      <thead>
-        <tr>
-          <th scope="col">ゲームタイトル</th>
-          <th scope="col">ジャンル</th>
-          <th scope="col">操作</th>
-        </tr>
-      </thead>
+<section class="admin-panel">
+  <div class="admin-panel-heading"><h2>登録ゲーム</h2><span class="admin-result-count"><%= @games.length %>作品</span></div>
+  <% if @games.empty? %>
+    <div class="admin-empty"><h3>ゲームはまだありません。</h3><p>「ゲームを追加する」から最初の作品を登録できます。</p></div>
+  <% else %>
+    <table class="admin-table">
+      <thead><tr><th scope="col">ゲームタイトル</th><th scope="col">ジャンル</th><th scope="col">発売日</th><th scope="col">操作</th></tr></thead>
       <tbody>
         <% @games.each do |game| %>
           <tr>
-            <td><%= link_to game.title, game_path(game.slug) %></td>
-            <td><%= game.genre %></td>
-            <td>
-<%# ゲーム削除の確認を表示する。関連投稿のgame_idはDB側でNULLになる。 -%>
+            <td data-label="ゲームタイトル"><%= link_to game.title, game_path(game.slug), class: "admin-entity-link" %></td>
+            <td data-label="ジャンル"><%= game.genre.presence || "未設定" %></td>
+            <td data-label="発売日" class="admin-muted"><%= game.released_on ? l(game.released_on, format: :long) : "未設定" %></td>
+            <td data-label="操作">
               <%= button_to "削除", admin_game_path(game), method: :delete,
-                            class: "btn btn-sm btn-outline-danger",
+                            class: "admin-button admin-button-danger admin-button-small",
                             form: { data: { turbo_confirm: "「#{game.title}」を削除しますか？ 関連投稿は残ります。" } } %>
             </td>
           </tr>
         <% end %>
       </tbody>
     </table>
-  </div>
-<% end %>
-
-<p><%= link_to "管理者画面に戻る", admin_login_path %></p>
+  <% end %>
+</section>
+<p class="admin-footnote">ゲームを削除すると、関連投稿はゲームとの紐づけを解除して保持されます。</p>
+<p class="admin-back-link"><%= link_to "管理者画面に戻る", admin_login_path %></p>

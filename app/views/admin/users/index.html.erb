@@ -1,21 +1,28 @@
-<%# 管理者向け一般会員一覧。各会員の詳細と管理メニューへ移動できる。 -%>
-<h1>会員一覧</h1>
+<%# 一覧の行から会員詳細へ進む。利用状態は文字と色の両方で区別する。 -%>
+<% content_for :admin_title, "会員一覧" %>
+<% content_for :admin_description, "会員の利用状態を確認し、詳細画面で停止・解除を行えます。" %>
 
-<table>
-  <thead>
-    <tr>
-      <th scope="col">会員名</th>
-      <th scope="col">利用状態</th>
-    </tr>
-  </thead>
-  <tbody>
-    <% @users.each do |user| %>
-      <tr>
-      <td><%= link_to user.name, admin_user_path(user) %></td>
-        <td><%= user.is_active? ? "利用中" : "利用停止" %></td>
-      </tr>
-    <% end %>
-  </tbody>
-</table>
-
-<p><%= link_to "管理者画面に戻る", admin_login_path %></p>
+<section class="admin-panel">
+  <div class="admin-panel-heading">
+    <h2>登録会員</h2>
+    <span class="admin-result-count"><%= @users.length %>人</span>
+  </div>
+  <% if @users.empty? %>
+    <div class="admin-empty"><h3>会員はまだいません</h3><p>新しく登録された会員がここに表示されます。</p></div>
+  <% else %>
+    <table class="admin-table">
+      <thead><tr><th scope="col">会員名</th><th scope="col">利用状態</th><th scope="col">登録日</th><th scope="col">操作</th></tr></thead>
+      <tbody>
+        <% @users.each do |user| %>
+          <tr>
+            <td data-label="会員名"><%= link_to user.name, admin_user_path(user), class: "admin-entity-link" %></td>
+            <td data-label="利用状態"><span class="admin-badge <%= user.is_active? ? "admin-badge-active" : "admin-badge-stopped" %>"><%= user.is_active? ? "利用中" : "利用停止" %></span></td>
+            <td data-label="登録日" class="admin-muted"><%= l(user.created_at.to_date, format: :long) %></td>
+            <td data-label="操作"><%= link_to "詳細を見る", admin_user_path(user), class: "admin-button admin-button-secondary admin-button-small" %></td>
+          </tr>
+        <% end %>
+      </tbody>
+    </table>
+  <% end %>
+</section>
+<p class="admin-back-link"><%= link_to "管理者画面に戻る", admin_login_path %></p>

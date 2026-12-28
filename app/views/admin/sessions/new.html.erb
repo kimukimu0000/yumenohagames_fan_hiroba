@@ -1,31 +1,60 @@
-<%# 管理者のログインフォーム。ログイン済みなら会員・ゲーム・投稿などの管理メニューを表示する。 -%>
-<h1>管理者ログイン</h1>
-
+<%# ログイン済みならDBの実数を使った管理トップ、未ログインなら専用ログインフォームを表示する。 -%>
 <% if @admin %>
-  <p><%= @admin.email %> でログイン中です。</p>
-    <p><%= link_to "会員一覧", admin_users_path %></p>
-      <p><%= link_to "コメント管理", admin_comments_path %></p>
-      <p><%= link_to "グループ管理", admin_groups_path %></p>
-  <p><%= link_to "ゲーム管理", admin_games_path %></p>
-  <p><%= link_to "ゲームを追加する", new_admin_game_path %></p>
-  <p><%= link_to "投稿管理", admin_posts_path %></p>
-  <%= button_to "ログアウト", admin_logout_path, method: :delete %>
+  <% content_for :admin_title, "管理トップ" %>
+  <% content_for :admin_description, "会員とコンテンツの状況を確認できます。" %>
+  <% content_for :admin_actions do %>
+    <%= link_to "ゲームを追加する", new_admin_game_path, class: "admin-button admin-button-primary" %>
+  <% end %>
+
+  <section class="admin-dashboard-grid" aria-label="管理項目と登録件数">
+    <% [
+      ["会員一覧", :users, "人", admin_users_path, "利用状態の確認・停止・解除"],
+      ["ゲーム管理", :games, "作品", admin_games_path, "公開するゲームの登録・削除"],
+      ["投稿管理", :posts, "件", admin_posts_path, "投稿本文の確認・削除"],
+      ["コメント管理", :comments, "件", admin_comments_path, "コメントの確認・削除"],
+      ["グループ管理", :groups, "件", admin_groups_path, "グループの確認・削除"]
+    ].each do |label, key, unit, path, description| %>
+      <%= link_to path, class: "admin-dashboard-card" do %>
+        <span class="admin-card-label"><%= label %><span aria-hidden="true">↗</span></span>
+        <span class="admin-card-count"><%= @overview_counts.fetch(key) %><small><%= unit %></small></span>
+        <span class="admin-card-description"><%= description %></span>
+      <% end %>
+    <% end %>
+  </section>
+
+  <section class="admin-panel admin-overview-note">
+    <div>
+      <h2>管理者アカウント</h2>
+      <p><%= @admin.email %> でログイン中です。</p>
+    </div>
+    <%= link_to "公開サイトを見る ↗", root_path, class: "admin-text-link" %>
+  </section>
 <% else %>
-  <% if @login_error %>
-    <p role="alert"><%= @login_error %></p>
-  <% end %>
+  <% content_for :admin_title, "管理者ログイン" %>
+  <div class="admin-login-brand">
+    <%= image_tag "games/site-leaf.jpg", alt: "", width: 44, height: 44 %>
+    <span>ユメノハゲームズ<span>ファン広場</span></span>
+  </div>
+  <section class="admin-login-panel">
+    <p class="admin-login-eyebrow">サイト管理</p>
+    <h1>管理者ログイン</h1>
+    <p class="admin-description">管理者アカウントでログインしてください。</p>
 
-  <%= form_with url: admin_login_path, method: :post do |form| %>
-    <div>
-      <%= form.label :email, "メールアドレス" %>
-      <%= form.email_field :email, required: true, autocomplete: "username" %>
-    </div>
+    <% if @login_error %>
+      <p role="alert"><%= @login_error %></p>
+    <% end %>
 
-    <div>
-      <%= form.label :password, "パスワード" %>
-      <%= form.password_field :password, required: true, autocomplete: "current-password" %>
-    </div>
-
-    <%= form.submit "ログイン" %>
-  <% end %>
+    <%= form_with url: admin_login_path, method: :post, class: "admin-form" do |form| %>
+      <div class="admin-field">
+        <%= form.label :email, "メールアドレス" %>
+        <%= form.email_field :email, required: true, autocomplete: "username", autofocus: true %>
+      </div>
+      <div class="admin-field">
+        <%= form.label :password, "パスワード" %>
+        <%= form.password_field :password, required: true, autocomplete: "current-password" %>
+      </div>
+      <%= form.submit "ログイン", class: "admin-button admin-button-primary admin-button-wide" %>
+    <% end %>
+  </section>
+  <%= link_to "公開サイトに戻る", root_path, class: "admin-login-return" %>
 <% end %>

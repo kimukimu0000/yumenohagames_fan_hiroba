@@ -1,34 +1,29 @@
-<%# 管理者向けグループ一覧と削除操作。 -%>
-<h1>グループ管理</h1>
+<%# グループの説明と作成者を確認して削除する画面。作成者が退会済みのケースも表示する。 -%>
+<% content_for :admin_title, "グループ管理" %>
+<% content_for :admin_description, "グループの説明と作成者を確認できます。" %>
 
-<% if @groups.empty? %>
-  <p>グループはまだありません。</p>
-<% else %>
-  <table>
-    <thead>
-      <tr>
-        <th scope="col">グループ名</th>
-        <th scope="col">説明</th>
-        <th scope="col">作成者</th>
-        <th scope="col">操作</th>
-      </tr>
-    </thead>
-    <tbody>
-      <% @groups.each do |group| %>
-        <tr>
-          <td><%= group.name %></td>
-          <td><%= group.description %></td>
-          <td><%= group.creator&.name || "退会済み" %></td>
-
-        <td>
-            <%= button_to "削除", admin_group_path(group),
-           method: :delete,
-          form: { data: { turbo_confirm: "「#{group.name}」を削除しますか？" } } %>
-        </td>
-        </tr>
-      <% end %>
-    </tbody>
-  </table>
-<% end %>
-
-<p><%= link_to "管理者画面に戻る", admin_login_path %></p>
+<section class="admin-panel">
+  <div class="admin-panel-heading"><h2>登録グループ</h2><span class="admin-result-count"><%= @groups.length %>件</span></div>
+  <% if @groups.empty? %>
+    <div class="admin-empty"><h3>グループはまだありません。</h3><p>作成されたグループがここに表示されます。</p></div>
+  <% else %>
+    <table class="admin-table admin-content-table">
+      <thead><tr><th scope="col">グループ名</th><th scope="col">説明</th><th scope="col">作成者</th><th scope="col">操作</th></tr></thead>
+      <tbody>
+        <% @groups.each do |group| %>
+          <tr>
+            <td data-label="グループ名"><strong><%= group.name %></strong></td>
+            <td data-label="説明" class="admin-group-description"><%= group.description %></td>
+            <td data-label="作成者"><%= group.creator&.name || "退会済み" %></td>
+            <td data-label="操作">
+              <%= button_to "削除", admin_group_path(group), method: :delete,
+                            class: "admin-button admin-button-danger admin-button-small",
+                            form: { data: { turbo_confirm: "「#{group.name}」を削除しますか？" } } %>
+            </td>
+          </tr>
+        <% end %>
+      </tbody>
+    </table>
+  <% end %>
+</section>
+<p class="admin-back-link"><%= link_to "管理者画面に戻る", admin_login_path %></p>

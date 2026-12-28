@@ -1,5 +1,8 @@
 # 投稿の一覧・詳細・作成・編集・削除と画像配信。モデルの検証と組み合わせて投稿を保存する。
 class PostsController < ApplicationController
+  # 一度に表示する投稿数。DBから取得する件数と、画面のカード数の両方を抑える。
+  POSTS_PER_PAGE = 20
+
   # newはプレビュー用に許可し、保存・編集・削除・保存一覧はゲストをサーバー側で制限する。
   before_action :require_member, only: %i[saved create edit update destroy]
   before_action :set_owned_post, only: %i[edit update destroy]
@@ -12,7 +15,7 @@ class PostsController < ApplicationController
     @tag = params[:tag].to_s.squish
 
     scope = @game ? @game.posts : Post.all
-    load_post_cards(scope.search(@keyword).tagged_with(@tag).order(created_at: :desc))
+    load_post_cards(scope.search(@keyword).tagged_with(@tag).order(created_at: :desc, id: :desc))
   end
 
   # Current.userに紐づく保存投稿だけを、保存した順の新しいものから取得する。
@@ -105,7 +108,11 @@ class PostsController < ApplicationController
 
   # 投稿者・タグを事前取得し、保存数は投稿単位で一括集計して一覧表示時のDB問い合わせを抑える。
   def load_post_cards(scope)
-    @posts = scope.preload(:user, :tags).to_a
+    # 検索済みの件数から総ページ数を求める。空・不正・範囲外のページ番号も有効な範囲に収める。
+    @total_pages = [ (scope.count + POSTS_PER_PAGE - 1) / POSTS_PER_PAGE, 1 ].max
+    @page = params[:page].to_s.to_i.clamp(1, @total_pages)
+    # to_aの前にLIMIT/OFFSETを付け、全投稿をRubyのメモリへ読み込むことを防ぐ。
+    @posts = scope.limit(POSTS_PER_PAGE).offset((@page - 1) * POSTS_PER_PAGE).preload(:user, :tags).to_a
     post_ids = @posts.map(&:id)
     @bookmark_counts = Bookmark.where(post_id: post_ids).group(:post_id).count
     @bookmarked_post_ids = Current.user.bookmarks.where(post_id: post_ids).pluck(:post_id).to_set

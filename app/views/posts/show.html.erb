@@ -6,6 +6,7 @@
 
 <article class="card mb-4">
   <p class="small text-body-secondary mb-2">投稿者：<%= link_to @post.user.name, user_path(@post.user) %></p>
+  <%= render "posts/publication_time", post: @post %>
   <h1 class="h2 mb-3"><%= @post.title %></h1>
 
   <% if @post.game %>

@@ -1,0 +1,6 @@
+<%# 投稿一覧と詳細で共通の日時表示。time要素の属性にも時差付きの日時を記録する。 -%>
+<p class="small text-body-secondary mb-2">
+  投稿日時：
+  <%= tag.time l(post.created_at.in_time_zone, format: :publication),
+               datetime: post.created_at.iso8601 %>
+</p>

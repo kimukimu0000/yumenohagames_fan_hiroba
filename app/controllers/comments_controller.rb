@@ -13,6 +13,9 @@ class CommentsController < ApplicationController
                   notice: "コメントを投稿しました。",
                   status: :see_other
     else
+      # 検証エラーでも投稿詳細を正しく描画できるよう、保存状態とコメント一覧を再取得する。
+      @bookmark_count = @post.bookmarks.count
+      @bookmarked = Current.user.bookmarks.exists?(post_id: @post.id)
       @comments = @post.comments.includes(:user).order(created_at: :asc)
 
       render "posts/show", status: :unprocessable_entity

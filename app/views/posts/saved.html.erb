@@ -5,7 +5,10 @@
 <p><%= link_to "投稿一覧へ戻る", posts_path %></p>
 
 <% if @posts.any? %>
-  <%= render partial: "posts/post", collection: @posts, locals: { bookmark_context: { return_to: "saved" } } %>
+  <%= render partial: "posts/post", collection: @posts,
+             locals: { bookmark_context: { return_to: "saved", page: @page > 1 ? @page : nil } } %>
 <% else %>
   <p>まだ保存した投稿がありません。</p>
 <% end %>
+
+<%= render "shared/pagination", path_params: { controller: "posts", action: "saved" } %>

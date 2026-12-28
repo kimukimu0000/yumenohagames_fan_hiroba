@@ -13,7 +13,8 @@ class Admin
 
     # 許可した項目とカバー画像を受け取り、URLに使うslugはUUIDで作る。検証成功後に公開詳細へ移動する。
     def create
-      attributes = params.expect(game: %i[title genre released_on synopsis cover])
+      # 他のフォームと同じStrong Parametersの記法で、許可した項目だけを受け取る。
+      attributes = params.require(:game).permit(:title, :genre, :released_on, :synopsis, :cover)
       cover = attributes.delete(:cover)
       @game = Game.new(attributes.merge(slug: "game-#{SecureRandom.uuid}"))
       @game.cover.attach(cover) if cover.is_a?(ActionDispatch::Http::UploadedFile)

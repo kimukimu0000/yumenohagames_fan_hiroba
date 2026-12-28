@@ -1,0 +1,122 @@
+# モデル名とフォーム項目名を日本語へ変換する。検証メッセージはerrors.messagesで共通管理する。
+ja:
+  activerecord:
+    models:
+      user: 会員
+      admin: 管理者
+      post: 投稿
+      comment: コメント
+      game: ゲーム
+      group: グループ
+      group_member: 参加申請
+      bookmark: 保存
+      tag: タグ
+      post_tagging: 投稿のタグ
+      session: ログイン記録
+    attributes:
+      user:
+        name: 名前
+        email_address: メールアドレス
+        password: パスワード
+        password_confirmation: パスワード（確認）
+        is_active: 利用状態
+      admin:
+        email: メールアドレス
+        password: パスワード
+        password_confirmation: パスワード（確認）
+      post:
+        title: タイトル
+        body: 本文
+        user: 投稿者
+        game: 関連ゲーム
+        images: 画像
+      comment:
+        body: コメント本文
+        user: 投稿者
+        post: 投稿
+      game:
+        title: ゲームタイトル
+        slug: URL識別名
+        genre: ジャンル
+        synopsis: あらすじ
+        released_on: 発売日
+        cover: カバー画像
+      group:
+        name: グループ名
+        description: 説明
+        creator: 作成者
+      group_member:
+        group: グループ
+        user: 会員
+        status: 参加状態
+      bookmark:
+        user: 会員
+        post: 投稿
+      tag:
+        name: タグ名
+        normalized_name: 正規化したタグ名
+      post_tagging:
+        post: 投稿
+        tag: タグ
+      session:
+        user: 会員
+    errors:
+      messages:
+        record_invalid: "入力内容を確認してください。%{errors}"
+        restrict_dependent_destroy:
+          has_one: "関連する%{record}があるため削除できません"
+          has_many: "関連する%{record}があるため削除できません"
+  errors:
+    format: "%{attribute}%{message}"
+    messages:
+      accepted: を承認してください
+      blank: を入力してください
+      present: は入力しないでください
+      confirmation: "が%{attribute}と一致しません"
+      empty: を入力してください
+      equal_to: "は%{count}にしてください"
+      even: は偶数にしてください
+      exclusion: は使用できません
+      greater_than: "は%{count}より大きい値にしてください"
+      greater_than_or_equal_to: "は%{count}以上にしてください"
+      inclusion: は一覧にある値を選んでください
+      invalid: が正しくありません
+      less_than: "は%{count}より小さい値にしてください"
+      less_than_or_equal_to: "は%{count}以下にしてください"
+      model_invalid: "入力内容が正しくありません。%{errors}"
+      not_a_number: は数値で入力してください
+      not_an_integer: は整数で入力してください
+      odd: は奇数にしてください
+      other_than: "は%{count}以外にしてください"
+      required: を選択してください
+      taken: はすでに使用されています
+      too_long: "は%{count}文字以内で入力してください"
+      too_short: "は%{count}文字以上で入力してください"
+      wrong_length: "は%{count}文字で入力してください"
+      password_too_long: は72バイト以内で入力してください
+  # 日付表示も同じ翻訳ファイルで定義し、一覧と詳細の書式を揃える。
+  time:
+    formats:
+      default: "%Y年%m月%d日 %H:%M:%S"
+      short: "%m月%d日 %H:%M"
+      long: "%Y年%m月%d日 %H:%M"
+      publication: "%Y年%m月%d日 %H:%M"
+    am: 午前
+    pm: 午後
+  date:
+    formats:
+      default: "%Y/%m/%d"
+      short: "%m/%d"
+      long: "%Y年%m月%d日"
+    day_names: [日曜日, 月曜日, 火曜日, 水曜日, 木曜日, 金曜日, 土曜日]
+    abbr_day_names: [日, 月, 火, 水, 木, 金, 土]
+    month_names: [null, 1月, 2月, 3月, 4月, 5月, 6月, 7月, 8月, 9月, 10月, 11月, 12月]
+    abbr_month_names: [null, 1月, 2月, 3月, 4月, 5月, 6月, 7月, 8月, 9月, 10月, 11月, 12月]
+    order: [year, month, day]
+  helpers:
+    select:
+      prompt: 選択してください
+    submit:
+      create: 登録する
+      update: 更新する
+      submit: 保存する

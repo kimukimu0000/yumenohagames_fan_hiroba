@@ -1,0 +1,12 @@
+<%# URLの条件を保って前後のページへ移動する共通部品。1ページしかない場合は表示しない。 -%>
+<% if @total_pages > 1 %>
+  <nav aria-label="投稿一覧のページ切替" class="d-flex flex-wrap align-items-center justify-content-center gap-3 my-4">
+    <% if @page > 1 %>
+      <%= link_to "前のページ", path_params.merge(page: @page - 1), rel: "prev" %>
+    <% end %>
+    <span><%= @page %> / <%= @total_pages %> ページ</span>
+    <% if @page < @total_pages %>
+      <%= link_to "次のページ", path_params.merge(page: @page + 1), rel: "next" %>
+    <% end %>
+  </nav>
+<% end %>

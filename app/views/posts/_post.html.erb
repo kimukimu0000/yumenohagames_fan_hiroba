@@ -3,6 +3,7 @@
 
 <article class="card">
   <p class="small text-body-secondary mb-2">投稿者：<%= link_to post.user.name, user_path(post.user) %></p>
+  <%= render "posts/publication_time", post: post %>
 
   <%= content_tag local_assigns.fetch(:heading_level, :h2), class: "h5 mb-2" do %>
     <%= link_to post.title, post_path(post) %>

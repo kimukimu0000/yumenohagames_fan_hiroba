@@ -47,17 +47,21 @@ class CommentAccessTest < ActionDispatch::IntegrationTest
   end
 
 
-  test "空白だけのコメントは保存できない" do
-    assert_no_difference "Comment.count" do
-      post post_comments_path(@post), params: {
-        comment: { body: "   " }
-      }
-    end
+  test "未入力や空白だけのコメントは日本語のエラーで保存を拒否する" do
+    Bookmark.create!(user: @user, post: @post)
 
-    assert_response :unprocessable_entity
-    assert_select "section[aria-labelledby='comment-form-heading']" do
-      assert_select '[role="alert"]'
-      assert_select "textarea[name='comment[body]'][autofocus]"
+    [ "", "   ", "\n\t" ].each do |body|
+      assert_no_difference "Comment.count" do
+        post post_comments_path(@post), params: { comment: { body: body } }
+      end
+
+      assert_response :unprocessable_entity
+      assert_select "section[aria-labelledby='comment-form-heading']" do
+        assert_select '[role="alert"] li', text: "コメント本文を入力してください"
+        assert_select "textarea[name='comment[body]'][required][autofocus]"
+      end
+      assert_select "button", text: "保存を解除"
+      assert_select "span", text: "保存数 1"
     end
   end
 

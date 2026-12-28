@@ -35,7 +35,8 @@
 <% if @posts.any? %>
   <%= render partial: "posts/post", collection: @posts,
              locals: { bookmark_context: { return_to: "posts", keyword: @keyword.presence,
-                                           tag: @tag.presence, game: @game&.slug } } %>
+                                           tag: @tag.presence, game: @game&.slug,
+                                           page: @page > 1 ? @page : nil } } %>
 <% else %>
   <% if @keyword.present? || @tag.present? %>
     <p>条件に一致する投稿がありません。</p>
@@ -45,3 +46,7 @@
     <p>まだ投稿がありません。</p>
   <% end %>
 <% end %>
+
+<%= render "shared/pagination",
+           path_params: { controller: "posts", action: "index", keyword: @keyword.presence,
+                          tag: @tag.presence, game: @game&.slug } %>

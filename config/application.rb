@@ -12,6 +12,12 @@ module YumenohagamesFanHiroba
     # Initialize configuration defaults for originally generated Rails version.
     config.load_defaults 8.0
 
+    # DBの日時を画面で扱うときは日本時間へ変換する。保存する日時の基準はRailsの既定値に従う。
+    config.time_zone = "Tokyo"
+
+    # モデル名・項目名・標準の検証エラーをconfig/locales/ja.ymlから読み込む。
+    config.i18n.default_locale = :ja
+
     # Post images are served through the authenticated PostsController.
     # 画像の標準公開ルートを無効化。投稿画像は認証付きimage、ゲームのカバーは公開coverアクションから配信する。
     config.active_storage.draw_routes = false
